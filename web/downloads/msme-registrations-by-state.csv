@@ -1,20 +1,20 @@
 rank,state,state_code,lgd_code,msmes_registered_fy2021_22_to_fy2025_26,manufacturing,services,trading,micro,small,medium,fy2021_22,fy2022_23,fy2023_24,fy2024_25,fy2025_26,momentum_fy2025_26_over_fy2022_23,registered_per_1000_people,udyam_to_date_msme_dashboard,udyam_assist_informal_micro_enterprises,page_url
 1,Maharashtra,MH,27,6742318,1522844,2386049,2833425,6682288,55864,4166,959785,1178206,1345338,1493720,1765269,1.498,60.0,8452053,4301087,https://saarthios.com/msme-india-map/states/maharashtra/
 2,Uttar Pradesh,UP,09,4814082,1275941,1285106,2253035,4777375,34793,1914,412359,664421,1046126,1132727,1558449,2.346,24.0,6041344,5912154,https://saarthios.com/msme-india-map/states/uttar-pradesh/
-3,Tamil Nadu,TN,33,3932089,1059503,1873407,999179,3901935,28538,1616,543129,735252,884099,907199,862410,1.173,53.7,4847231,2909777,https://saarthios.com/msme-india-map/states/tamil-nadu/
+3,Tamil Nadu,TN,33,3872128,1049211,1840992,981925,3842513,28038,1577,535035,723850,871547,893232,848464,1.172,53.6,4847231,2909777,https://saarthios.com/msme-india-map/states/tamil-nadu/
 4,Rajasthan,RJ,08,2947886,815631,814405,1317850,2927903,19089,894,388492,508309,631851,677575,741659,1.459,43.0,3677894,2270054,https://saarthios.com/msme-india-map/states/rajasthan/
-5,Gujarat,GJ,24,2812869,841238,832124,1139507,2770907,39539,2423,393445,503946,619113,609866,686499,1.362,46.4,3542505,1954662,https://saarthios.com/msme-india-map/states/gujarat/
+5,Gujarat,GJ,24,2804977,839348,829052,1136577,2763263,39323,2391,392307,502447,617290,608182,684751,1.363,46.4,3542505,1954662,https://saarthios.com/msme-india-map/states/gujarat/
 6,Karnataka,KA,29,2471710,548435,1156859,766416,2445034,25232,1444,311280,418653,511716,610906,619155,1.479,40.4,3064064,3245001,https://saarthios.com/msme-india-map/states/karnataka/
 7,Madhya Pradesh,MP,23,2313079,469599,605217,1238263,2296338,15933,808,243101,356421,453093,576963,683501,1.918,32.0,2873705,3319621,https://saarthios.com/msme-india-map/states/madhya-pradesh/
 8,West Bengal,WB,19,2131111,537163,613393,980555,2109626,20321,1164,168698,276587,486036,574774,625016,2.26,23.4,2734352,4157541,https://saarthios.com/msme-india-map/states/west-bengal/
-9,Andhra Pradesh,AP,28,2034662,484352,973371,576939,2020676,13375,611,145131,242377,335515,741711,569928,2.351,41.1,2557042,2533613,https://saarthios.com/msme-india-map/states/andhra-pradesh/
+9,Andhra Pradesh,AP,28,2034662,484352,973371,576939,2020676,13375,611,145131,242377,335515,741711,569928,2.351,41.2,2557042,2533613,https://saarthios.com/msme-india-map/states/andhra-pradesh/
 10,Bihar,BR,10,1960388,470501,472164,1017723,1947709,12197,482,219027,320488,364382,447462,609029,1.9,18.8,2427254,3312807,https://saarthios.com/msme-india-map/states/bihar/
 11,Telangana,TG,36,1801406,358270,924787,518349,1784908,15459,1039,159318,228336,363379,424736,625637,2.74,51.2,2558577,2632901,https://saarthios.com/msme-india-map/states/telangana/
-12,Punjab,PB,03,1591307,389826,568554,632927,1577431,13131,745,192042,279330,387881,372658,359396,1.287,55.3,1850049,807165,https://saarthios.com/msme-india-map/states/punjab/
+12,Punjab,PB,03,1533413,381407,542743,609263,1520514,12220,679,182548,269277,374983,359828,346777,1.288,55.3,1850049,807165,https://saarthios.com/msme-india-map/states/punjab/
 13,Odisha,OR,21,1382735,334145,401010,647580,1374062,8293,380,104921,170133,420564,282579,404538,2.378,33.0,1845560,1495036,https://saarthios.com/msme-india-map/states/odisha/
 14,Haryana,HR,06,1334063,291771,473793,568499,1316522,16567,974,179403,236471,292492,292579,333118,1.409,52.5,1661464,1102492,https://saarthios.com/msme-india-map/states/haryana/
 15,Assam,AS,18,1083494,328239,239313,515942,1077165,5900,429,71254,131739,218469,309652,352380,2.675,35.4,1429137,848253,https://saarthios.com/msme-india-map/states/assam/
-16,Kerala,KL,32,1041674,249812,488831,303031,1031578,9637,459,116269,178478,209951,262841,274135,1.536,,1308605,1115327,https://saarthios.com/msme-india-map/states/kerala/
+16,Kerala,KL,32,1041674,249812,488831,303031,1031578,9637,459,116269,178478,209951,262841,274135,1.536,31.1,1308605,1115327,https://saarthios.com/msme-india-map/states/kerala/
 17,Delhi,DL,07,994001,251454,339582,402965,970332,21860,1809,134599,178591,203161,219494,258156,1.446,59.7,1276129,801700,https://saarthios.com/msme-india-map/states/delhi/
 18,Jharkhand,JH,20,767546,143563,201297,422686,762416,4907,223,82102,140888,152123,173043,219390,1.557,23.3,957191,1082513,https://saarthios.com/msme-india-map/states/jharkhand/
 19,Chhattisgarh,CT,22,699274,129411,191923,377940,691622,7178,474,67992,107495,135020,171675,217092,2.02,27.4,872867,859600,https://saarthios.com/msme-india-map/states/chhattisgarh/
@@ -24,14 +24,14 @@ rank,state,state_code,lgd_code,msmes_registered_fy2021_22_to_fy2025_26,manufactu
 23,Tripura,TR,16,119827,38492,30384,50951,119088,697,42,6680,16515,28163,29909,38560,2.335,32.8,151889,222933,https://saarthios.com/msme-india-map/states/tripura/
 24,Manipur,MN,14,119666,58169,30842,30655,119283,368,15,13512,20904,19368,28868,37014,1.771,42.1,158887,68070,https://saarthios.com/msme-india-map/states/manipur/
 25,Goa,GA,30,84858,13978,38670,32210,84024,792,42,8512,15356,19612,19920,21458,1.397,57.9,109259,54245,https://saarthios.com/msme-india-map/states/goa/
-26,Meghalaya,ML,17,57958,15010,16836,26112,57552,385,21,2179,6592,9797,14578,24812,3.764,16.1,77378,34059,https://saarthios.com/msme-india-map/states/meghalaya/
-27,Nagaland,NL,13,48842,15248,12485,21109,48666,166,10,3299,7261,10516,11610,16156,2.225,24.6,59297,34240,https://saarthios.com/msme-india-map/states/nagaland/
-28,Mizoram,MZ,15,36459,7645,7306,21508,36258,193,8,3515,7795,8925,8092,8132,1.043,32.7,45183,24188,https://saarthios.com/msme-india-map/states/mizoram/
-29,Arunachal Pradesh,AR,12,30623,8660,7305,14658,30248,363,12,2198,4043,5039,7396,11947,2.955,22.0,40051,27410,https://saarthios.com/msme-india-map/states/arunachal-pradesh/
-30,Sikkim,SK,11,21806,4400,7412,9994,21653,139,14,1758,3106,4470,4896,7576,2.439,35.4,26669,18764,https://saarthios.com/msme-india-map/states/sikkim/
-31,Dadra and Nagar Haveli and Daman and Diu,DH,38,18175,3445,7041,7689,17824,317,34,2971,3534,4065,3707,3898,1.103,45.9,32920,12104,https://saarthios.com/msme-india-map/states/dadra-and-nagar-haveli-and-daman-and-diu/
-32,Andaman and Nicobar Islands,AN,35,17074,2718,7744,6612,16929,142,3,2882,3802,3308,3359,3723,0.979,44.9,21870,4761,https://saarthios.com/msme-india-map/states/andaman-and-nicobar-islands/
-33,Ladakh,LA,37,14043,3312,5496,5235,13937,103,3,2283,3188,3961,2328,2283,0.716,23.9,17123,6154,https://saarthios.com/msme-india-map/states/ladakh/
-,Chandigarh,CH,04,,,,,,,,,,,,,,,77568,39480,https://saarthios.com/msme-india-map/states/chandigarh/
-,Lakshadweep,LD,31,,,,,,,,,,,,,,,1931,934,https://saarthios.com/msme-india-map/states/lakshadweep/
-,Puducherry,PY,34,,,,,,,,,,,,,,,75353,60407,https://saarthios.com/msme-india-map/states/puducherry/
+26,Puducherry,PY,34,59961,10292,32415,17254,59422,500,39,8094,11402,12552,13967,13946,1.223,,75353,60407,https://saarthios.com/msme-india-map/states/puducherry/
+27,Meghalaya,ML,17,57958,15010,16836,26112,57552,385,21,2179,6592,9797,14578,24812,3.764,16.1,77378,34059,https://saarthios.com/msme-india-map/states/meghalaya/
+28,Chandigarh,CH,04,57894,8419,25811,23664,56917,911,66,9494,10053,12898,12830,12619,1.255,54.4,77568,39480,https://saarthios.com/msme-india-map/states/chandigarh/
+29,Nagaland,NL,13,48842,15248,12485,21109,48666,166,10,3299,7261,10516,11610,16156,2.225,24.6,59297,34240,https://saarthios.com/msme-india-map/states/nagaland/
+30,Mizoram,MZ,15,36459,7645,7306,21508,36258,193,8,3515,7795,8925,8092,8132,1.043,32.7,45183,24188,https://saarthios.com/msme-india-map/states/mizoram/
+31,Arunachal Pradesh,AR,12,30623,8660,7305,14658,30248,363,12,2198,4043,5039,7396,11947,2.955,22.0,40051,27410,https://saarthios.com/msme-india-map/states/arunachal-pradesh/
+32,Dadra and Nagar Haveli and Daman and Diu,DH,38,26067,5335,10113,10619,25468,533,66,4109,5033,5888,5391,5646,1.122,43.2,32920,12104,https://saarthios.com/msme-india-map/states/dadra-and-nagar-haveli-and-daman-and-diu/
+33,Sikkim,SK,11,21806,4400,7412,9994,21653,139,14,1758,3106,4470,4896,7576,2.439,35.4,26669,18764,https://saarthios.com/msme-india-map/states/sikkim/
+34,Andaman and Nicobar Islands,AN,35,17074,2718,7744,6612,16929,142,3,2882,3802,3308,3359,3723,0.979,44.9,21870,4761,https://saarthios.com/msme-india-map/states/andaman-and-nicobar-islands/
+35,Ladakh,LA,37,14043,3312,5496,5235,13937,103,3,2283,3188,3961,2328,2283,0.716,23.9,17123,6154,https://saarthios.com/msme-india-map/states/ladakh/
+36,Lakshadweep,LD,31,1511,203,549,759,1510,1,0,204,326,266,375,340,1.043,23.4,1931,934,https://saarthios.com/msme-india-map/states/lakshadweep/

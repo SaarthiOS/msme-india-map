@@ -540,7 +540,7 @@ rank,city_id,district,state,state_code,fy2021_22,fy2022_23,fy2023_24,fy2024_25,f
 539,RJ-hanumangarh,Hanumangarh,Rajasthan,RJ,10075,14011,16510,17147,17645,1.259,75388,,https://saarthios.com/msme-india-map/#city=RJ-hanumangarh
 540,TN-kancheepuram,Kancheepuram,Tamil Nadu,TN,18576,19621,24503,28021,24650,1.256,115371,https://saarthios.com/msme-india-map/districts/kancheepuram/,https://saarthios.com/msme-india-map/#city=TN-kancheepuram
 541,JH-ramgarh,Ramgarh,Jharkhand,JH,3469,5905,5705,7302,7414,1.256,29795,,https://saarthios.com/msme-india-map/#city=JH-ramgarh
-542,PB-chandigarh,Chandigarh,Punjab,PB,9494,10053,12898,12830,12619,1.255,57894,,https://saarthios.com/msme-india-map/#city=PB-chandigarh
+542,CH-chandigarh,Chandigarh,Chandigarh,CH,9494,10053,12898,12830,12619,1.255,57894,,https://saarthios.com/msme-india-map/#city=CH-chandigarh
 543,MH-thane,Thane,Maharashtra,MH,109410,123568,135927,139983,155004,1.254,663892,https://saarthios.com/msme-india-map/districts/thane/,https://saarthios.com/msme-india-map/#city=MH-thane
 544,GJ-bharuch,Bharuch,Gujarat,GJ,8965,11932,14602,13778,14965,1.254,64242,,https://saarthios.com/msme-india-map/#city=GJ-bharuch
 545,PB-barnala,Barnala,Punjab,PB,3120,5848,8396,8165,7329,1.253,32858,,https://saarthios.com/msme-india-map/#city=PB-barnala
@@ -552,7 +552,7 @@ rank,city_id,district,state,state_code,fy2021_22,fy2022_23,fy2023_24,fy2024_25,f
 551,UT-chamoli,Chamoli,Uttarakhand,UT,1380,2269,2917,2409,2816,1.241,11791,,https://saarthios.com/msme-india-map/#city=UT-chamoli
 552,PB-hoshiarpur,Hoshiarpur,Punjab,PB,7710,11574,16672,15843,14334,1.238,66133,,https://saarthios.com/msme-india-map/#city=PB-hoshiarpur
 553,TN-cuddalore,Cuddalore,Tamil Nadu,TN,12918,21668,25902,29269,26792,1.236,116549,https://saarthios.com/msme-india-map/districts/cuddalore/,https://saarthios.com/msme-india-map/#city=TN-cuddalore
-554,TN-puducherry,Puducherry,Tamil Nadu,TN,6926,9463,10602,11589,11689,1.235,50269,,https://saarthios.com/msme-india-map/#city=TN-puducherry
+554,PY-puducherry,Puducherry,Puducherry,PY,6926,9463,10602,11589,11689,1.235,50269,,https://saarthios.com/msme-india-map/#city=PY-puducherry
 555,TN-namakkal,Namakkal,Tamil Nadu,TN,14651,18204,19539,20557,22415,1.231,95366,https://saarthios.com/msme-india-map/districts/namakkal/,https://saarthios.com/msme-india-map/#city=TN-namakkal
 556,TN-thoothukkudi,Thoothukkudi,Tamil Nadu,TN,11460,16210,18859,19431,19848,1.224,85808,https://saarthios.com/msme-india-map/districts/thoothukkudi/,https://saarthios.com/msme-india-map/#city=TN-thoothukkudi
 557,PB-faridkot,Faridkot,Punjab,PB,3819,5934,7979,7369,7261,1.224,32362,,https://saarthios.com/msme-india-map/#city=PB-faridkot
@@ -574,8 +574,8 @@ rank,city_id,district,state,state_code,fy2021_22,fy2022_23,fy2023_24,fy2024_25,f
 573,JK-bandipore,Bandipore,Jammu and Kashmir,JK,2286,2997,6517,2966,3515,1.173,18281,,https://saarthios.com/msme-india-map/#city=JK-bandipore
 574,GJ-valsad,Valsad,Gujarat,GJ,12118,15171,18789,17405,17725,1.168,81208,https://saarthios.com/msme-india-map/districts/valsad/,https://saarthios.com/msme-india-map/#city=GJ-valsad
 575,GJ-vadodara,Vadodara,Gujarat,GJ,32212,38084,45533,43608,44423,1.166,203860,https://saarthios.com/msme-india-map/districts/vadodara/,https://saarthios.com/msme-india-map/#city=GJ-vadodara
-576,GJ-daman,Daman,Gujarat,GJ,1138,1499,1823,1684,1748,1.166,7892,,https://saarthios.com/msme-india-map/#city=GJ-daman
-577,TN-karaikal,Karaikal,Tamil Nadu,TN,1168,1939,1950,2378,2257,1.164,9692,,https://saarthios.com/msme-india-map/#city=TN-karaikal
+576,DH-daman,Daman,Dadra and Nagar Haveli and Daman and Diu,DH,1138,1499,1823,1684,1748,1.166,7892,,https://saarthios.com/msme-india-map/#city=DH-daman
+577,PY-karaikal,Karaikal,Puducherry,PY,1168,1939,1950,2378,2257,1.164,9692,,https://saarthios.com/msme-india-map/#city=PY-karaikal
 578,TN-krishnagiri,Krishnagiri,Tamil Nadu,TN,12510,17835,31548,28766,20724,1.162,111383,https://saarthios.com/msme-india-map/districts/krishnagiri/,https://saarthios.com/msme-india-map/#city=TN-krishnagiri
 579,UT-almora,Almora,Uttarakhand,UT,1702,2749,3639,3030,3181,1.157,14301,,https://saarthios.com/msme-india-map/#city=UT-almora
 580,HR-yamunanagar,Yamunanagar,Haryana,HR,8888,12333,15562,14019,14269,1.157,65071,,https://saarthios.com/msme-india-map/#city=HR-yamunanagar

@@ -27,12 +27,10 @@ DISTRICT_MIN_EXTRAS = 3
 
 # Statistical sources (sources.json ids) cited by the pages; base-map sources (relief, land cover, rivers, roads,
 # GeoNames) carry no statistics and are credited on the map's Almanac and in the licence section.
-# Union territories that the boundary file (geoBoundaries ADM2, LGD 2021) draws inside a neighbouring state: their
-# districts are cities of that state on the map, and their figures count in that state's totals (states.json sums a
-# state's cities). The pages say so on both sides. Administrative fact, not a statistic: Chandigarh is its own UT;
-# Puducherry, Karaikal and Yanam are districts of the UT of Puducherry; Daman is a district of the UT of Dadra and
-# Nagar Haveli and Daman and Diu.
-DRAWN_IN_NEIGHBOUR = {"CH": ["PB-chandigarh"], "PY": ["TN-puducherry", "TN-karaikal", "AP-yanam"], "DH": ["GJ-daman"]}
+# Union territories whose districts the map would draw inside a neighbouring state, as {UT: [city ids]}: the pages then
+# say so on both sides. Empty: pipeline/build/world.py gives every UT district smaller than a hex (Chandigarh,
+# Puducherry's four, Daman and Diu, Lakshadweep) a hex of its own UT, so each UT's figures are its own.
+DRAWN_IN_NEIGHBOUR: dict[str, list[str]] = {}
 
 STAT_SOURCES = ["udyam_districts", "udyam_live_districts", "udyam_states", "udyam_register", "udyam_units_2021",
                 "asuse_districts", "asuse_states", "census2011", "census2011_b18", "odop", "sfurti", "mse_cdp",

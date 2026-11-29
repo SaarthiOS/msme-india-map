@@ -44,6 +44,11 @@ const HOME_LENS = "momentum";
 // ... and it opens on one state at state zoom (no panel): Gujarat. A link with a place in it, and the reset-view
 // button, still give their own view (the reset is the whole country).
 const HOME_STATE = "GJ";
+// City ids that changed when the union territories got hexes of their own (29 Nov 2026): old links still open them.
+const CITY_ALIAS = {
+  "PB-chandigarh": "CH-chandigarh", "TN-puducherry": "PY-puducherry", "TN-karaikal": "PY-karaikal",
+  "AP-yanam": "PY-puducherry", "GJ-daman": "DH-daman",
+};
 const EAGER_DATA = ["infrastructure"]; // India × MSME: roads and rail only (no forts, wonders or trade routes)
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
@@ -837,7 +842,8 @@ async function main() {
       const lens = p.lens ? lensById.get(p.lens) || null : null;
       if (lens !== state.lens || state.band) setLens(lens);
       if (lens) dock.remember(lens.id);
-      const city = p.city ? cities.find((c) => c.id === p.city) : null;
+      const cid = CITY_ALIAS[p.city] || p.city;
+      const city = cid ? cities.find((c) => c.id === cid) : null;
       const sIdx = p.state ? stateFromHash(p.state) : -1;
       stateHashRef = sIdx >= 0 ? { idx: sIdx, raw: p.state } : null;
       if (city) {

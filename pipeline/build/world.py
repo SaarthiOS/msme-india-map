@@ -30,6 +30,15 @@ MARGIN_KM = 200.0
 NO_DATA_DISTRICT = "DATA NOT AVAILABLE"
 LADAKH_FIPS, JK_FIPS = "37", "01"
 OFFICIAL_HQ = {"IND-JK-MUZAFFARABAD": (73.4711, 34.3700), "IND-JK-MIRPUR": (73.7304, 33.1478)}  # district towns, lon/lat
+# Union-territory districts smaller than a hex (the boundary file's names), and their UT. Administrative fact, as on the
+# official map: Chandigarh is a UT; Puducherry, Karaikal, Mahe and Yanam make up the UT of Puducherry; Dadra and Nagar
+# Haveli, Daman and Diu the UT of Dadra and Nagar Haveli and Daman and Diu; Lakshadweep is a UT.
+UT_DISTRICTS = {
+    "Chandigarh": "CH",
+    "Puducherry": "PY", "Karaikal": "PY", "Mahe": "PY", "Yanam": "PY",
+    "Dadra & Nagar Haveli": "DH", "Daman": "DH", "Diu": "DH",
+    "Lakshadweep": "LD",
+}
 
 # Cell owner codes (besides state index >= 0)
 WATER, FOREIGN = -1, -2
@@ -468,6 +477,56 @@ def build() -> None:
             if nd11 is not None and leh11 is not None and owner[i] == la_s:
                 county2011_samples[i] = [leh11 if k == nd11 else k for k in county2011_samples[i]]
         print(f"    official map: hexes given to {dict(moved)}")
+
+    # --- union territories smaller than a hex ---------------------------------------------------------------
+    # Chandigarh, Puducherry's four districts, Daman and Diu, and Lakshadweep are each smaller than a 15 km hex, so
+    # majority ownership gives their ground to the state around them (or to the sea), and their districts are then
+    # voted into that state. On the official map each is its own union territory, so each such district takes the hex
+    # nearest its own centre, owned by its UT: a sea hex, or a land hex whose district keeps another hex (no
+    # neighbouring district disappears).
+    def ring_centroid(ring):
+        pts = [proj(lon, lat) for lon, lat in ring]
+        a = cx = cy = 0.0
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+            f = x0 * y1 - x1 * y0
+            a += f
+            cx += (x0 + x1) * f
+            cy += (y0 + y1) * f
+        if abs(a) < 1e-9:
+            return abs(a), pts[0]
+        return abs(a) / 2, (cx / (3 * a), cy / (3 * a))
+
+    abbr_index = {s["abbr"]: k for k, s in enumerate(states)}
+    hexes_of = Counter(k for k in county if k >= 0)
+    claimed: dict[int, str] = {}
+    for k, c in enumerate(counties):
+        ut = UT_DISTRICTS.get(c["name"])
+        if ut is None or ut not in abbr_index or not c["rings"]:
+            continue
+        s = abbr_index[ut]
+        district_states[k] = s
+        if any(county[i] == k and owner[i] == s for i in range(grid.size)):
+            continue  # already has a hex of its own (Dadra and Nagar Haveli)
+        _, (cx, cy) = max((ring_centroid(r) for r in c["rings"]), key=lambda t: t[0])
+        first = grid.cell_at(cx, cy)
+        cands = ([first] if first >= 0 else []) + sorted(
+            (j for j in (grid.neighbours(first) if first >= 0 else []) if j >= 0),
+            key=lambda j: math.dist(grid.center(*grid.col_row(j)), (cx, cy)))
+        pick = next((j for j in cands if j not in claimed and (
+            water[j] == OCEAN or (water[j] == LAND and owner[j] >= 0 and (county[j] < 0 or hexes_of[county[j]] >= 2)))), None)
+        if pick is None:
+            print(f"    WARNING: no hex for the UT district {c['name']}")
+            continue
+        if county[pick] >= 0:
+            hexes_of[county[pick]] -= 1
+        owner[pick], water[pick], county[pick] = s, LAND, k
+        hexes_of[k] += 1
+        county_samples[pick] = [k] * len(offsets)
+        k11 = county2011_idx.locate(cx, cy)
+        if k11 >= 0:
+            county2011_samples[pick] = [k11] * len(offsets)
+        claimed[pick] = c["name"]
+    print(f"    union territories: a hex each for {sorted(claimed.values())}")
 
     # --- elevation, water depth classes and relief -------------------------------------------------
     elev = [0] * grid.size

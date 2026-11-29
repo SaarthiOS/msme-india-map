@@ -29,11 +29,15 @@ METROS = {
     "DL-delhi": ("Delhi", "DL", "*"),
     "MH-mumbai": ("Mumbai", "MH", ["mumbai", "mumbaisuburban"]),
     "TG-hyderabad": ("Hyderabad", "TG", ["hydrabad", "medchal", "rangareddy"]),
+    # The Udyam annexure reports Puducherry's Mahe and Yanam inside "Pondicherry" (Karaikal is listed on its own)
+    "PY-puducherry": ("Puducherry", "PY", ["puducherry", "mahe", "yanam"]),
 }
 CITY_RULE = (
     "A city is a district (the 735 districts of 2021 on the map), named after and placed at the most populous town "
-    "inside it (GeoNames), or after the district itself when that town holds under 10% of its people. Three metros that span several districts are one city each: Delhi (all 11 districts of "
-    "the NCT), Mumbai (Mumbai and Mumbai Suburban) and Hyderabad (Hyderabad, Medchal-Malkajgiri and Rangareddy). "
+    "inside it (GeoNames), or after the district itself when that town holds under 10% of its people. Four cities span several districts: Delhi (all 11 districts of the NCT), Mumbai (Mumbai and "
+    "Mumbai Suburban), Hyderabad (Hyderabad, Medchal-Malkajgiri and Rangareddy) and Puducherry (Puducherry, Mahe and "
+    "Yanam, which the Udyam figures report together). A union territory's district smaller than a hex (Chandigarh, "
+    "Puducherry's districts, Daman and Diu, Lakshadweep) takes the hex nearest its centre, so every UT is on the map. "
     "A district smaller than a hex takes the hex that holds most of it, so it is still a city of its own (Kolkata, "
     "Chennai), unless that hex is its neighbour's only one, in which case it joins the neighbour."
 )
@@ -47,7 +51,12 @@ NAME_OVERRIDE = {"KL-ernakulam": "Kochi"}
 OFFICIAL_HQ = {"JK-muzaffarabad": ("Muzaffarabad", 73.4711, 34.3700), "JK-mirpur": ("Mirpur", 73.7304, 33.1478),
                # GeoNames gives a Puducherry suburb (Gundupalaiyam) 3 lakh people, which made it the district's
                # largest town: the city is the district headquarters instead
-               "TN-viluppuram": ("Viluppuram", 79.4930, 11.9390)}
+               "TN-viluppuram": ("Viluppuram", 79.4930, 11.9390),
+               # UT districts whose hex also holds a bigger town of the neighbouring state (Vapi, Gujarat): the city is
+               # the district headquarters, drawn at its own size (Census 2011 town population)
+               "DH-daman": ("Daman", 72.8328, 20.4140, 44282),
+               "PY-puducherry": ("Puducherry", 79.8083, 11.9416, 244377),  # not Cuddalore (Tamil Nadu), in its hex
+               "LD-lakshadweep": ("Kavaratti", 72.6369, 10.5626, 11221)}
 
 
 def slug(s: str) -> str:
@@ -202,14 +211,16 @@ def build() -> None:
         })
     for c in cities:  # official-map districts (and a GeoNames error): named and placed at their headquarters
         if c["id"] in OFFICIAL_HQ:
-            name, lon, lat = OFFICIAL_HQ[c["id"]]
+            name, lon, lat, *pop = OFFICIAL_HQ[c["id"]]
             x, y = w.proj(lon, lat)
             cell = w.grid.cell_at(x, y)
             if cell not in c["footprint"]:
                 cell = min(c["footprint"], key=lambda i: math.dist(w.grid.center(*w.grid.col_row(i)), (x, y)))
-            state_name = names_by_abbr.get(c["states"][0], c["states"][0])
-            c.update({"name": name, "full": f"{name} district, {state_name}", "x": round(x, 1), "y": round(y, 1),
-                      "cell": cell, "town": {"name": name, "population": None, "geonames": None}})
+            # "full" stays the builder's: it names the district(s), which the town need not share (Kavaratti, Lakshadweep)
+            c.update({"name": name, "x": round(x, 1), "y": round(y, 1),
+                      "cell": cell, "town": {"name": name, "population": pop[0] if pop else None, "geonames": None}})
+            if pop:
+                c["art_population"] = pop[0]
     cities.sort(key=lambda c: -((c.get("udyam") or {}).get("total") or 0))  # banners: most MSMEs first
 
     # Two cities can pick the same town when a town's point falls in a neighbouring district's hex (Ghaziabad in
