@@ -15,7 +15,8 @@ The map opens zoomed to **Gujarat**, on the **Momentum** lens: new Udyam registr
 
 **Motion.** On the home page the districts light up out of a darkened map, highest momentum first, and the top-bar figures count up. Lenses cross-fade, resource icons pop in from the centre outwards, a selected city sends out a ring, panels slide in with their numbers counting up and bars growing, and a hovered banner lifts. Every effect is short, runs once per action, never blocks input and is off when the device asks for reduced motion (`web/js/ui/motion.js`; the map effects are in `main.js`).
 
-The ⚖ button in the top bar (or a `#legal` link) opens the legal disclaimer: publicly available sources, good-faith presentation, no advice, no warranty. The home page opens the lens picker, with a one-line how-to, as a cue to explore; a link to a city, state, advisor or City View opens without it.
+"About this map" in the footer (or an `#about` link) opens a plain-text overview with links to the state, district and
+ranking pages. The ⚖ button in the top bar (or a `#legal` link) opens the legal disclaimer: publicly available sources, good-faith presentation, no advice, no warranty. The home page opens the lens picker, with a one-line how-to, as a cue to explore; a link to a city, state, advisor or City View opens without it.
 
 | | |
 |---|---|
@@ -64,6 +65,21 @@ python3 -m pipeline all          # fetch (cached in data/raw) → process → bu
 python3 -m pipeline list         # sources and builders
 python3 -m unittest discover -s tests
 ```
+
+## Pages for search engines and readers without JavaScript
+
+The map is drawn by JavaScript, which most crawlers and AI assistants do not run. `python3 -m pipeline seo` (also run
+by `pipeline all`, after `build`) writes plain HTML from `web/data`, standard library only:
+
+- `web/index.html`: an "About this map" section (findings, how to read the lenses, sources, licence; a dialog in the
+  app, opened from the footer or `#about`, and the whole page without JavaScript) and JSON-LD (`Dataset`,
+  `WebApplication`);
+- `web/states/<slug>/`: every state and union territory; `web/districts/<slug>/`: the 150 districts with the most
+  Udyam registrations that pass a completeness rule (`pipeline/seo/model.py`);
+- `web/rankings/<slug>/` with CSVs in `web/downloads/`, an index at `web/explore/`, and `web/sitemap.xml`.
+
+Every figure is read from `web/data`, and the output is deterministic; `pipeline check` warns when the pages are older
+than the data.
 
 One file can't be fetched by script: `www.udyamregistration.gov.in` serves a certificate for a different host name.
 The pipeline keeps TLS checks on and accepts the annexure PDF saved by hand at
