@@ -71,7 +71,7 @@ The pipeline keeps TLS checks on and accepts the annexure PDF saved by hand at
 
 ## Live site
 
-**https://saarthios.com/msme/** · made by [SaarthiOS](https://saarthios.com) · made in India. The deployment (a
+**https://saarthios.com/msme-india-map/** · made by [SaarthiOS](https://saarthios.com) · made in India. The deployment (a
 hardened static container behind the edge proxy) is described in [deploy/README.md](deploy/README.md).
 
 ## Launch trailer

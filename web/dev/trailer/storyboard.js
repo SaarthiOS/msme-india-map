@@ -7,7 +7,7 @@
 export const CONFIG = {
   title: "India × MSME",
   subtitle: "", // filled from the data: "4.5 crore MSMEs as a strategy game — built from public data"
-  url: "saarthios.com/msme", // shown big on the end card ("" shows the cta line instead)
+  url: "saarthios.com/msme-india-map", // shown big on the end card ("" shows the cta line instead)
   cta: "Explore every district · link below",
 };
 

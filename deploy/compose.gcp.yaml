@@ -1,5 +1,5 @@
 # India × MSME: one static container behind the shared edge Caddy (Docker network edge_net), which serves it at
-# https://saarthios.com/msme/ (see deploy/README.md for the Caddyfile lines).
+# https://saarthios.com/msme-india-map/ (see deploy/README.md for the Caddyfile lines).
 name: msme-india-map
 services:
   web:
