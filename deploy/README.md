@@ -39,11 +39,6 @@ redir /msme-india-map /msme-india-map/ 308
 handle_path /msme-india-map/* {
 	reverse_proxy msme-india-map:8080
 }
-# the address it first had, kept as a redirect
-redir /msme /msme-india-map/ 308
-handle_path /msme/* {
-	redir * /msme-india-map{uri} 308
-}
 handle {
 	reverse_proxy saarthios-website:5000   # the rest of the site, as before
 }
