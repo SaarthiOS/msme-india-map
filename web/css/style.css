@@ -622,3 +622,24 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 @media (max-width: 700px) {
   #site-credit { left: auto; right: 8px; bottom: auto; top: 48px; padding: 3px 8px; border-radius: 10px; background: rgba(10,16,26,.72); }
 }
+/* India × MSME: "About this map" (index.html, written by `python -m pipeline seo`; app/about.js opens it from the
+   footer credit or a #about link). Without JavaScript, index.html's <noscript> styles show it as the page. */
+.about-card { width: min(820px, 94vw); }
+.about-card h1 { margin: 0 34px 10px 0; font: normal 24px/1.2 var(--serif); letter-spacing: .06em; color: var(--gold-bright); }
+.about-card h2 { margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); font: normal 11px var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.about-card p, .about-card li, .about-card dd { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.about-card a { color: var(--gold-bright); }
+.about-card .about-lead { font-size: 14.5px; }
+.about-card .about-nojs { color: var(--ink-dim); }
+.about-finds, .about-sources { margin: 0 0 8px; padding-left: 20px; }
+.about-finds b { color: var(--gold-bright); font-weight: 600; }
+.about-sources li { color: var(--ink-dim); font-size: 12.5px; }
+.about-lenses { margin: 0 0 8px; }
+.about-lenses dt { margin-top: 6px; font: 13px var(--serif); color: var(--gold); }
+.about-lenses dd { margin: 0 0 4px; }
+.about-made { color: var(--ink-dim); }
+/* The city panel's last line: a link for people who run MSMEs there */
+.cp-saarthi { margin: 8px 16px 0; font-size: 12px; line-height: 1.45; }
+.cp-saarthi a { color: var(--gold); text-decoration: none; }
+.cp-saarthi a:hover, .cp-saarthi a:focus-visible { color: var(--gold-bright); text-decoration: underline; }
+@media (max-width: 700px) { #site-credit .credit-in { display: none; } }
