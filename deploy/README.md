@@ -15,7 +15,8 @@ container behind an edge [Caddy](https://caddyserver.com/) that terminates TLS a
   connections per visitor, both answered with 429 past the limit. The limits are high enough for mobile carriers,
   which put many phones behind one shared address. The visitor address comes from the edge proxy's
   `X-Forwarded-For`;
-- vulnerability scanners and requests without a user agent are refused (403);
+- vulnerability scanners and requests without a user agent are refused with the same 404 as a missing page, and
+  so are folders without a page: a probe can't tell what exists;
 - slow-client timeouts and small header and body limits;
 - the crawlable pages (`python -m pipeline seo`) are folders with an `index.html` (`/states/gujarat/`); a folder asked
   for without its slash gets a relative redirect (`Location: gujarat/`), so it stays under `/msme-india-map/` behind
@@ -29,7 +30,8 @@ container behind an edge [Caddy](https://caddyserver.com/) that terminates TLS a
 - security headers (`deploy/security-headers.conf`): a strict Content Security Policy (scripts, data and styles
   from the site itself only), Permissions-Policy, Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy, nosniff,
   Referrer-Policy; HSTS comes from the edge;
-- no server version in responses.
+- no server name or version in responses: the error pages are plain text of our own (429 adds `Retry-After`, 405
+  adds `Allow`).
 
 ## Deploy
 
