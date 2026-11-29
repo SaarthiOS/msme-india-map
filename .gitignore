@@ -1,0 +1,15 @@
+data/raw/
+data/interim/
+.venv/
+__pycache__/
+*.pyc
+*.part
+.DS_Store
+out/
+dist/
+usaciv.zip
+msme-india-map.zip
+# not part of the published project
+upstream/
+tour.html
+docs/launch/*.mp4

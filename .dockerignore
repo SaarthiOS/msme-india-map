@@ -1,0 +1,5 @@
+# Only deploy/ and web/ go into the image.
+*
+!deploy/
+!web/
+web/dev/

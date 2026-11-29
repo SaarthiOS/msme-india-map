@@ -1,0 +1,348 @@
+{
+ "tool": "REA rea-agents 6.10.1 analyze-javascript-application",
+ "evidence_id": "ev_cf3c540e198888b3e46b14e10454606c2c098ef7e0f6e8bac50aace96da14fac",
+ "input": "usaciv/web (byte-identical to https://karpathy.ai/usaciv/, 92/92 files)",
+ "statistics": {
+  "relevant_files": 98,
+  "nested_asar_containers": 0,
+  "text_bytes_read": 7226694,
+  "invalid_utf8_files": 0,
+  "parsed_javascript_files": 80,
+  "skipped_javascript_files": 0,
+  "visited_ast_nodes": 247947,
+  "findings": 1026,
+  "modules": 0,
+  "parse_failures": 0
+ },
+ "node_kinds": {
+  "javascript-asset": 80,
+  "endpoint": 18,
+  "javascript-module": 279,
+  "unknown": 74,
+  "artifact": 19,
+  "storage": 4,
+  "electron-renderer": 3
+ },
+ "edge_relations": {
+  "contains": 226,
+  "exposes": 206,
+  "imports": 696,
+  "calls": 19,
+  "loads": 3,
+  "persists_to": 4,
+  "maps_to": 3
+ },
+ "endpoints": [
+  "RECEIVER + name",
+  "`${base}${name}.json`",
+  "`../data/${n}.json`",
+  "amenities",
+  "at",
+  "city",
+  "disasters",
+  "encampment",
+  "etopo",
+  "faith",
+  "faith_tradition",
+  "lens",
+  "nlcd",
+  "state",
+  "trailer.mp4",
+  "trailer_audio.wav",
+  "veterans"
+ ],
+ "storage": [
+  "call:localStorage.getItem",
+  "call:localStorage.setItem"
+ ],
+ "imports": {
+  "dev/gallery.js": [
+   "js/color.js",
+   "js/ext/layers/layers.js",
+   "js/ext/layers/model.js",
+   "js/icons.js",
+   "js/render/art/city.js",
+   "js/render/art/improvements.js",
+   "js/render/art/lod.js",
+   "js/render/art/people.js",
+   "js/render/art/sites.js",
+   "js/render/art/terrain.js",
+   "js/render/art/water.js",
+   "js/render/banners.js",
+   "js/render/map.js",
+   "js/terrain.js",
+   "js/world.js"
+  ],
+  "dev/trailer/main.js": [
+   "dev/trailer/mp4.js",
+   "dev/trailer/mp4.test.js",
+   "dev/trailer/overlays.js",
+   "dev/trailer/score.js",
+   "dev/trailer/stage.js",
+   "dev/trailer/storyboard.js"
+  ],
+  "dev/trailer/mp4.test.js": [
+   "dev/trailer/mp4.js"
+  ],
+  "dev/trailer/overlays.js": [
+   "js/icons.js",
+   "js/render/art/people.js"
+  ],
+  "dev/trailer/score.js": [
+   "dev/trailer/storyboard.js"
+  ],
+  "dev/trailer/stage.js": [
+   "js/camera.js",
+   "js/ext/cityView/districts.js",
+   "js/ext/cityView/mapLayer.js",
+   "js/ext/cityView/model.js",
+   "js/ext/layers/layers.js",
+   "js/ext/layers/model.js",
+   "js/render/map.js",
+   "js/render/snapshot.js",
+   "js/ui/lenses.js",
+   "js/world.js"
+  ],
+  "dev/trailer/storyboard.js": [
+   "dev/trailer/overlays.js",
+   "js/ext/cityView/districts.js"
+  ],
+  "js/app/api.js": [
+   "js/app/urlstate.js",
+   "js/format.js",
+   "js/icons.js",
+   "js/ui/icon.js"
+  ],
+  "js/app/help.js": [
+   "js/ui/icon.js"
+  ],
+  "js/app/search.js": [
+   "js/format.js",
+   "js/ui/icon.js"
+  ],
+  "js/app/share.js": [
+   "js/icons.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/advisors/core/charts.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/data.js": [
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/emblems.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/fmt.js": [
+   "js/ext/advisors/core/util.js",
+   "js/format.js"
+  ],
+  "js/ext/advisors/core/frame.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/lenses.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/link.js": [
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/scatter.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/table.js": [
+   "js/ext/advisors/core/util.js"
+  ],
+  "js/ext/advisors/core/util.js": [
+   "js/format.js"
+  ],
+  "js/ext/advisors/core/view.js": [
+   "js/ext/advisors/core/util.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/advisors/index.js": [
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/emblems.js",
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/link.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/views/commerce.js",
+   "js/ext/advisors/views/culture.js",
+   "js/ext/advisors/views/economy.js",
+   "js/ext/advisors/views/energy.js",
+   "js/ext/advisors/views/explorer.js",
+   "js/ext/advisors/views/knowledge.js",
+   "js/ext/advisors/views/land.js",
+   "js/ext/advisors/views/military.js",
+   "js/ext/advisors/views/people.js",
+   "js/ext/advisors/views/prosperity.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/advisors/views/commerce.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/culture.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/economy.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/scatter.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js",
+   "js/icons.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/advisors/views/energy.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/advisors/views/explorer.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/scatter.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/knowledge.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/lenses.js",
+   "js/ext/advisors/core/scatter.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/land.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/military.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/frame.js",
+   "js/ext/advisors/core/lenses.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/people.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/lenses.js",
+   "js/ext/advisors/core/scatter.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/advisors/views/prosperity.js": [
+   "js/ext/advisors/core/charts.js",
+   "js/ext/advisors/core/data.js",
+   "js/ext/advisors/core/fmt.js",
+   "js/ext/advisors/core/scatter.js",
+   "js/ext/advisors/core/table.js",
+   "js/ext/advisors/core/util.js",
+   "js/ext/advisors/core/view.js"
+  ],
+  "js/ext/cityView/bannerFocus.js": [
+   "js/render/banners.js"
+  ],
+  "js/ext/cityView/charts.js": [
+   "js/format.js"
+  ],
+  "js/ext/cityView/citizens.js": [
+   "js/ext/cityView/figures.js",
+   "js/ext/cityView/fmt.js",
+   "js/format.js"
+  ],
+  "js/ext/cityView/districts.js": [
+   "js/ext/cityView/fmt.js",
+   "js/format.js",
+   "js/icons.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/cityView/figures.js": [
+   "js/render/art/people.js"
+  ],
+  "js/ext/cityView/fmt.js": [
+   "js/format.js"
+  ],
+  "js/ext/cityView/index.js": [
+   "js/ext/cityView/bannerFocus.js",
+   "js/ext/cityView/districts.js",
+   "js/ext/cityView/mapLayer.js",
+   "js/ext/cityView/model.js",
+   "js/ext/cityView/screen.js",
+   "js/format.js",
+   "js/ui/icon.js"
+  ],
+  "js/ext/cityView/mapLayer.js": [
+   "js/color.js",
+   "js/ext/cityView/fmt.js",
+   "js/ext/cityView/model.js",
+   "js/icons.js"
+  ],
+  "js/ext/cityView/screen.js": [
+   "js/color.js",
+   "js/ext/cityView/charts.js",
+   "js/ext/cityView/citizens.js",
+   "js/ext/cityView/districts.js",
+   "js/ext/cityView/fmt.js",
+   "js/ext/cityView/model.js",
+   "js/format.js",
+   "js/ui/icon.js",
+   "js/world.js"
+  ],
+  "js/ext/index.js": [
+   "dynamic-import:import(spec)"
+  ],
+  "js/ext/layers/index.js": [
+   "js/ext/layers/layers.js",
+   "js/ext/layers/model.js",
+   "js/ext/layers/tips.js"
+  ],
+  "js/ext/layers/layers.js": [
+   "js/ext/layers/model.js",
+   "js/format.js",
+   "js/render/art/improvements.js",
+   "js/render/art/sites.js"
+  ],
+  "js/ext/layers/model.js": [
+   "js/render/art/city.js",
+   "js/render/art/improvements.js",
+   "js/render/art/sites.js"
+  ],
+  "js/world.js": [
+   "js/color.js",
+   "js/hex.js",
+   "js/terrain.js"
+  ]
+ }
+}

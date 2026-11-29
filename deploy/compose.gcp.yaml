@@ -1,0 +1,28 @@
+# India × MSME: one static container behind the shared edge Caddy (Docker network edge_net), which serves it at
+# https://saarthios.com/msme/ (see deploy/README.md for the Caddyfile lines).
+name: msme-india-map
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: msme-india-map:latest
+    container_name: msme-india-map
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    networks: [edge_net]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--header", "User-Agent: healthcheck", "http://127.0.0.1:8080/index.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  edge_net:
+    external: true
