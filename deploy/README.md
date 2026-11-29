@@ -16,6 +16,10 @@ container behind an edge [Caddy](https://caddyserver.com/) that terminates TLS a
   `X-Forwarded-For`;
 - vulnerability scanners and requests without a user agent are refused (403);
 - slow-client timeouts and small header and body limits;
+- the crawlable pages (`python -m pipeline seo`) are folders with an `index.html` (`/states/gujarat/`); a folder asked
+  for without its slash gets a relative redirect (`Location: gujarat/`), so it stays under `/msme-india-map/` behind
+  the edge proxy. `sitemap.xml` is `text/xml`, the CSVs in `/downloads/` are `text/csv; charset=utf-8` with
+  `Content-Disposition: attachment`; all revalidate on every visit (`no-cache` with ETag), like the app;
 - security headers (`deploy/security-headers.conf`): a strict Content Security Policy (scripts, data and styles
   from the site itself only), Permissions-Policy, Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy, nosniff,
   Referrer-Policy; HSTS comes from the edge;
@@ -44,7 +48,17 @@ handle {
 }
 ```
 
-Check it: `https://saarthios.com/msme-india-map/` loads; `curl -I` shows the security headers; `/msme-india-map/.env` is 404.
+Check it: `https://saarthios.com/msme-india-map/` loads; `curl -I` shows the security headers; `/msme-india-map/.env` is 404;
+`/msme-india-map/states/gujarat` redirects to `/msme-india-map/states/gujarat/`; `/msme-india-map/sitemap.xml` lists
+the pages.
+
+## Search engines
+
+`web/sitemap.xml` lists the home page and every generated page with absolute `https://saarthios.com/msme-india-map/…`
+URLs. The site's `robots.txt` belongs to the main saarthios.com app (the edge proxy routes `/robots.txt` there); once
+this is deployed it should carry `Sitemap: https://saarthios.com/msme-india-map/sitemap.xml`. The pages need no
+JavaScript, carry canonical links, Open Graph tags and JSON-LD, and the security headers do not block crawlers.
 
 To host your own copy elsewhere, change `https://saarthios.com/msme-india-map/` in `web/index.html` (social cards),
-`SITE_URL` in `web/js/app/share.js` and `CONFIG.url` in `web/dev/trailer/storyboard.js`.
+`SITE` in `pipeline/seo/html.py` (then run `python -m pipeline seo`), `SITE_URL` in `web/js/app/share.js` and
+`CONFIG.url` in `web/dev/trailer/storyboard.js`.

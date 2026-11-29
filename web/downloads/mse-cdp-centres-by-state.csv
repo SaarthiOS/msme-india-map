@@ -1,0 +1,228 @@
+state,state_code,district,cluster,status,nic_division,industry
+Andhra Pradesh,AP,East Godavari,"Furniture Manufacturing Cluster, Rajamundry",ongoing,31,"Furniture, jewellery & crafts"
+Andhra Pradesh,AP,East Godavari,"Printing Cluster, Kakinada",ongoing,18,"Wood, paper & print"
+Andhra Pradesh,AP,East Godavari,"Pulses & Pulses Products Cluster, Rayavaram Mandal",ongoing,10,Food & drink
+Andhra Pradesh,AP,Krishna,"Gold Jewellery Cluster, Vijayawada",completed,32,"Furniture, jewellery & crafts"
+Andhra Pradesh,AP,Krishna,"Gold Ornaments Cluster, Jaggayyapet",ongoing,32,"Furniture, jewellery & crafts"
+Andhra Pradesh,AP,Krishna,"Imitation Jewellery Industry Cluster, Machilipatnam",completed,32,"Furniture, jewellery & crafts"
+Andhra Pradesh,AP,Sri Potti Sriramulu Nellore,"Gold Jewellery Cluster, Nellore",ongoing,32,"Furniture, jewellery & crafts"
+Andhra Pradesh,AP,Sri Potti Sriramulu Nellore,Hosiery & Readymade Garments Cluster,ongoing,14,Apparel & leather
+Andhra Pradesh,AP,Sri Potti Sriramulu Nellore,Printing Cluster,ongoing,18,"Wood, paper & print"
+Assam,AS,Kamrup,"Brass and Bell Metal Industry Cluster, Hajo",completed,25,Metals & metal goods
+Assam,AS,Tinsukia,"Bamboo Incense Stick Making Cluster, Kakopathar",ongoing,20,"Chemicals, pharma & plastics"
+Bihar,BR,Patna,Brass & Bronze Metal Utensils Cluster,completed,25,Metals & metal goods
+Goa,GA,South Goa,Cashew Cluster,completed,10,Food & drink
+Goa,GA,South Goa,Maritime Cluster,ongoing,30,Vehicles & parts
+Gujarat,GJ,Ahmadabad,"Diamond Cluster, Saraspur",ongoing,32,"Furniture, jewellery & crafts"
+Gujarat,GJ,Ahmadabad,Foundry Industry Cluster,completed,24,Metals & metal goods
+Gujarat,GJ,Bhavnagar,"Lab Grown Diamond Cluster, Bhavnagar",ongoing,32,"Furniture, jewellery & crafts"
+Gujarat,GJ,Dohad,"Textile Cluster, Dahod",ongoing,13,Textiles
+Gujarat,GJ,Mahesana,"Packaging Cluster, Kadi",ongoing,17,"Wood, paper & print"
+Gujarat,GJ,Navsari,Lab Grown Diamond Cluster,ongoing,32,"Furniture, jewellery & crafts"
+Gujarat,GJ,Rajkot,"Pump and Foundry Cluster, Rajkot",completed,28,Machinery & electricals
+Gujarat,GJ,Surat,"Diamond Cutting & Polishing Cluster, Varcha, Surat",ongoing,32,"Furniture, jewellery & crafts"
+Gujarat,GJ,Surat,"Engineering Cluster, Varachha",ongoing,28,Machinery & electricals
+Gujarat,GJ,Surat,"Food processing, Surat",ongoing,10,Food & drink
+Gujarat,GJ,Surat,"Lab Grown Diamond Cluster, Surat",ongoing,32,"Furniture, jewellery & crafts"
+Gujarat,GJ,Surat,"Metal Fabrication Cluster, (Aluminium/ Steel), Surat",ongoing,24,Metals & metal goods
+Gujarat,GJ,Surendranagar,"Agro Food Processing, Surendranagar",ongoing,10,Food & drink
+Gujarat,GJ,Surendranagar,"Plastic Products Cluster, Nava Junction Road",ongoing,22,"Chemicals, pharma & plastics"
+Haryana,HR,Fatehabad,Diagnostic Healthcare Cluster,ongoing,,
+Haryana,HR,Jhajjar,"Footwear Cluster, Bahadurgarh, Jhajjar",completed,15,Apparel & leather
+Haryana,HR,Karnal,"Ayurveda Cluster, Karnal",ongoing,21,"Chemicals, pharma & plastics"
+Haryana,HR,Karnal,Pharmaceuticals Cluster,completed,21,"Chemicals, pharma & plastics"
+Haryana,HR,Karnal,"Plastic Packaging Cluster, Karnal",ongoing,22,"Chemicals, pharma & plastics"
+Haryana,HR,Karnal,Printing & Packaging Cluster,completed,18,"Wood, paper & print"
+Haryana,HR,Karnal,"Signage and Advertising Cluster, Mugal Majra, Karnal",ongoing,13,Textiles
+Haryana,HR,Panipat,"Textile Machinery Cluster, Panipat",ongoing,28,Machinery & electricals
+Haryana,HR,Sonipat,"Stainless Steel Cluster, Kundli, Sonepat",ongoing,24,Metals & metal goods
+Haryana,HR,Yamunanagar,"Engineering Cluster, Yamunanagar",completed,28,Machinery & electricals
+Haryana,HR,Yamunanagar,"Plywood Cluster, Yamunanagar",completed,16,"Wood, paper & print"
+Himachal Pradesh,HP,Una,"General Engineering Cluster, Una",ongoing,28,Machinery & electricals
+Jammu and Kashmir,JK,Anantnag,Cricket Bat Manufacturing Industry Cluster,completed,16,"Wood, paper & print"
+Jharkhand,JH,Dumka,"Stone & Allied Industries Cluster, Shikaripara",ongoing,23,"Stone, glass & ceramics"
+Karnataka,KA,Bagalkot,"Grapes & Raisin Processing Cluster, Jamkhandi",completed,10,Food & drink
+Karnataka,KA,Bagalkot,"Jaggery Manufacturing Cluster, Terdal",ongoing,10,Food & drink
+Karnataka,KA,Bagalkot,"Maize Processing Cluster,Bagalkot",ongoing,10,Food & drink
+Karnataka,KA,Bangalore,Electronics City Industries Cluster,completed,26,Machinery & electricals
+Karnataka,KA,Bangalore,"Printing Cluster, Chamarajpet",completed,18,"Wood, paper & print"
+Karnataka,KA,Belgaum,"Auto and General Engineering Cluster, Chikkodi",ongoing,28,Machinery & electricals
+Karnataka,KA,Belgaum,"Borgaon Textile Manufacturing Cluster, Nippani",ongoing,13,Textiles
+Karnataka,KA,Belgaum,"Cashew Processing Cluster, Belgaum",ongoing,10,Food & drink
+Karnataka,KA,Belgaum,"Copper Utensils Manufacturing Cluster, Nasalapur, Raibag",ongoing,25,Metals & metal goods
+Karnataka,KA,Belgaum,"Jaggery Processing Cluster, Jalalpur, Raibag, Belgavi",ongoing,10,Food & drink
+Karnataka,KA,Belgaum,"Power loom Cluster, Chikodi",ongoing,13,Textiles
+Karnataka,KA,Belgaum,"Raisin Processing Cluster, Athani",completed,10,Food & drink
+Karnataka,KA,Bidar,Auto (Servicing) Cluster,completed,,
+Karnataka,KA,Bijapur,Raisin Processing Industries Cluster,completed,10,Food & drink
+Karnataka,KA,Chitradurga,"Global Puffed Rice Cluster, Chitradurga",completed,10,Food & drink
+Karnataka,KA,Chitradurga,"Readymade Garment & Hosiery Cluster, Hiriyur",ongoing,14,Apparel & leather
+Karnataka,KA,Davanagere,"Organic Millets Cluster, Davanagere",ongoing,10,Food & drink
+Karnataka,KA,Dharwad,Automobile Components Cluster,completed,29,Vehicles & parts
+Karnataka,KA,Dharwad,Heat Treatment and Engineering Cluster,completed,28,Machinery & electricals
+Karnataka,KA,Dharwad,Readymade Garments Cluster,completed,14,Apparel & leather
+Karnataka,KA,Gadag,"Spices Manufacturing Cluster, Betageri, Gadag",ongoing,10,Food & drink
+Karnataka,KA,Gulbarga,Food Processing Cluster,completed,10,Food & drink
+Karnataka,KA,Uttara Kannada,"Food Processing Cluster, Sirsi",ongoing,10,Food & drink
+Kerala,KL,Ernakulam,"Plastic industries Cluster, Aluva",completed,22,"Chemicals, pharma & plastics"
+Kerala,KL,Ernakulam,"Plywood Manufacturing Cluster, Perumbavoor",completed,16,"Wood, paper & print"
+Kerala,KL,Ernakulam,"Rice Mill Cluster, Kalady",completed,10,Food & drink
+Kerala,KL,Ernakulam,"Steel Furniture Cluster, Ernakulam",ongoing,24,Metals & metal goods
+Kerala,KL,Ernakulam,Wood Furniture Cluster,completed,16,"Wood, paper & print"
+Kerala,KL,Idukki,"Plywood Cluster, West Malabar, Idukki",ongoing,16,"Wood, paper & print"
+Kerala,KL,Kannur,Offset Printers Cluster,completed,18,"Wood, paper & print"
+Kerala,KL,Kannur,"Wood Cluster, Taliparamba, Kannur",completed,16,"Wood, paper & print"
+Kerala,KL,Kollam,Wood Processing Cluster,completed,16,"Wood, paper & print"
+Kerala,KL,Kottayam,Rubber Cluster Development Programme,completed,22,"Chemicals, pharma & plastics"
+Kerala,KL,Kozhikode,"Furniture Industry Cluster, Mandankavu",ongoing,31,"Furniture, jewellery & crafts"
+Kerala,KL,Malappuram,"General Engineering Cluster, Malappuram",completed,28,Machinery & electricals
+Kerala,KL,Malappuram,Wood Working Cluster,completed,16,"Wood, paper & print"
+Kerala,KL,Thiruvananthapuram,"Pappad Cluster, Thiruvananthapuram",ongoing,,
+Kerala,KL,Thrissur,Terra Tiles Cluster,completed,23,"Stone, glass & ceramics"
+Madhya Pradesh,MP,Bhopal,"Engineering Cluster, Govindpura",ongoing,28,Machinery & electricals
+Madhya Pradesh,MP,Jabalpur,"Misthan & Namkeen Cluster, Jabalpur",ongoing,,
+Madhya Pradesh,MP,Ujjain,"Plastic Packaging Cluster, Ujjain",ongoing,22,"Chemicals, pharma & plastics"
+Maharashtra,MH,Ahmadnagar,Atamnirbhar Steel Processing Cluster,ongoing,24,Metals & metal goods
+Maharashtra,MH,Ahmadnagar,Auto & Engineering Cluster,completed,28,Machinery & electricals
+Maharashtra,MH,Ahmadnagar,"Flexible Print Packaging Cluster, Ahmednagar",ongoing,17,"Wood, paper & print"
+Maharashtra,MH,Aurangabad,"Auto Component Cluster, Waluj",ongoing,29,Vehicles & parts
+Maharashtra,MH,Aurangabad,"Food Processing (Fruit) Cluster, Sillod",ongoing,10,Food & drink
+Maharashtra,MH,Aurangabad,"Furniture Cluster, Aurangabad",ongoing,31,"Furniture, jewellery & crafts"
+Maharashtra,MH,Aurangabad,"Plastic Cluster, Nipani, Aurangabad",ongoing,22,"Chemicals, pharma & plastics"
+Maharashtra,MH,Aurangabad,"Printing Cluster, Chikalthana, Aurangabad",ongoing,18,"Wood, paper & print"
+Maharashtra,MH,Bhandara,"Rice Mill Cluster, Pavani, Bhandara",ongoing,10,Food & drink
+Maharashtra,MH,Chandrapur,"Fly Ash Cluster, Chandrapur",ongoing,,
+Maharashtra,MH,Dhule,"Cotton to Fabric Cluster, Nardana",ongoing,13,Textiles
+Maharashtra,MH,Dhule,"Powerloom Cluster, Shirpur",completed,13,Textiles
+Maharashtra,MH,Kolhapur,"Cotton Fabric Cluster, Hatkanangle, Kolhapur",completed,13,Textiles
+Maharashtra,MH,Kolhapur,"Engineering and Auto Component Cluster, Yadrav, Kolhapur",ongoing,29,Vehicles & parts
+Maharashtra,MH,Kolhapur,"Garment Cluster, Ichalkaranji",completed,14,Apparel & leather
+Maharashtra,MH,Kolhapur,Hi-Tech Engineering Cluster,ongoing,28,Machinery & electricals
+Maharashtra,MH,Kolhapur,"Textile Fashion Printing Cluster, Kagal",ongoing,18,"Wood, paper & print"
+Maharashtra,MH,Nagpur,"Auto and Engineering Cluster, Nagpur",ongoing,28,Machinery & electricals
+Maharashtra,MH,Nagpur,Dal Mill Cluster,completed,10,Food & drink
+Maharashtra,MH,Nagpur,Garment Cluster,completed,14,Apparel & leather
+Maharashtra,MH,Nagpur,"Rice Mill Cluster, Ramtek, Nagpur",completed,10,Food & drink
+Maharashtra,MH,Nandurbar,"Textile Cluster, Navapur",completed,13,Textiles
+Maharashtra,MH,Nashik,"Textile Cluster, Malegaon",completed,13,Textiles
+Maharashtra,MH,Osmanabad,"Furniture Cluster, Tuljapur, Dharashiv",ongoing,31,"Furniture, jewellery & crafts"
+Maharashtra,MH,Palghar,"Tarapur Modular Furniture Cluster, Palghar",ongoing,31,"Furniture, jewellery & crafts"
+Maharashtra,MH,Pune,"Engineering Cluster, Bhosari",ongoing,28,Machinery & electricals
+Maharashtra,MH,Pune,"General Engg. Cluster, Bhosari",completed,13,Textiles
+Maharashtra,MH,Pune,"Precision Metatech Tools Cluster, Bhosari",ongoing,28,Machinery & electricals
+Maharashtra,MH,Pune,"Printing and Packaging Cluster, Hadpsar",ongoing,18,"Wood, paper & print"
+Maharashtra,MH,Pune,"Rubber Cluster, Pune",ongoing,22,"Chemicals, pharma & plastics"
+Maharashtra,MH,Ratnagiri,Mango Processing Cluster,completed,10,Food & drink
+Maharashtra,MH,Sangli,"Engineering Cluster,Kupwad Dist. Sangli",ongoing,28,Machinery & electricals
+Maharashtra,MH,Sangli,Raisin Making Cluster,completed,10,Food & drink
+Maharashtra,MH,Sangli,"Raisin Processing Cluster, Jat",ongoing,10,Food & drink
+Maharashtra,MH,Sangli,"Textile & Garment digital Printing Cluster, Miraj",ongoing,18,"Wood, paper & print"
+Maharashtra,MH,Sangli,"Textile Cluster, Vita",completed,13,Textiles
+Maharashtra,MH,Sangli,Turmeric Cluster,completed,10,Food & drink
+Maharashtra,MH,Satara,"Coating Cluster, Shirval",ongoing,,
+Maharashtra,MH,Satara,"Health Food Cluster, Satara",ongoing,10,Food & drink
+Maharashtra,MH,Sindhudurg,"Multifruit Processing Cluster, Mangaon",ongoing,10,Food & drink
+Maharashtra,MH,Sindhudurg,Neelraj Multi fruit and Food Processing cluster,ongoing,10,Food & drink
+Maharashtra,MH,Solapur,"Steel Processing Cluster, Madha",ongoing,24,Metals & metal goods
+Maharashtra,MH,Solapur,"Terry Towel Cluster, Solapur",ongoing,13,Textiles
+Maharashtra,MH,Thane,"Engineering and Fabrication Cluster, Ambernath, Thane",ongoing,28,Machinery & electricals
+Maharashtra,MH,Thane,"Engineering and Fabrication Cluster, Navi Mumbai",ongoing,28,Machinery & electricals
+Manipur,MN,Churachandpur,"Spices and Food Processing Cluster, Churachandpur",ongoing,10,Food & drink
+Manipur,MN,Churachandpur,"Wood Carpentry Cluster, Churachandpur",ongoing,16,"Wood, paper & print"
+Manipur,MN,Imphal East,"Greater Imphal Jewellery Cluster, Imphal",ongoing,32,"Furniture, jewellery & crafts"
+Meghalaya,ML,West Garo Hills,"Cashew Nut Processing Cluster, Selsella,West Garo Hills",ongoing,10,Food & drink
+Mizoram,MZ,Serchhip,"Wood Carpentry Cluster, Baktawng, Serchip",ongoing,16,"Wood, paper & print"
+Nagaland,NL,Dimapur,"Wooden Furniture Cluster, Dimapur",ongoing,16,"Wood, paper & print"
+Nagaland,NL,Mokokchung,"Animal Feeds Cluster, Mongsenyimti village",ongoing,,
+Nagaland,NL,Mokokchung,"Food Processing Cluster, Mokokchung",ongoing,10,Food & drink
+Nagaland,NL,Tuensang,"Longkhim & Chare Area on Honey, Spices & Food Processing Cluster, Tuensang",ongoing,10,Food & drink
+Nagaland,NL,Zunheboto,"Food Processing Cluster, Mukalimi Village, Pughoboto",ongoing,10,Food & drink
+Odisha,OR,Baleshwar,"Rice Mill Cluster, Balasore",ongoing,10,Food & drink
+Odisha,OR,Cuttack,"Engineering Cluster, Cuttack",ongoing,28,Machinery & electricals
+Odisha,OR,Cuttack,"Pharmaceutical Cluster, Cuttack",completed,21,"Chemicals, pharma & plastics"
+Odisha,OR,Ganjam,Cashew Cluster,completed,10,Food & drink
+Odisha,OR,Khordha,"Printing & Packaging Cluster, Bhubaneswar, Cuttack",ongoing,18,"Wood, paper & print"
+Odisha,OR,Puri,"Cashew Cluster, Nilachakra, Brahamgiri, Puri",ongoing,10,Food & drink
+Odisha,OR,Sambalpur,"Rice Mill Cluster, Bargarh",completed,10,Food & drink
+Punjab,PB,Kapurthala,"Foundry and General Engineering Cluster, Phagwara, Kapurthala",ongoing,28,Machinery & electricals
+Punjab,PB,Ludhiana,"Garments Cluster, Ludhiana",completed,14,Apparel & leather
+Punjab,PB,Ludhiana,"Oil Expeller & Parts Manufacturing Cluster, Ludhiana",completed,10,Food & drink
+Punjab,PB,Ludhiana,"Printing &Packaging Cluster, Ludhiana",ongoing,18,"Wood, paper & print"
+Punjab,PB,Ludhiana,"Sewing Machine Cluster, Ludhiana",ongoing,28,Machinery & electricals
+Punjab,PB,Patiala,"Cutting Tool Cluster, Patiala",ongoing,28,Machinery & electricals
+Punjab,PB,Sahibzada Ajit Singh Nagar,"Mohali Hitech Metal Cluster, Mohali",completed,,
+Rajasthan,RJ,Ajmer,"Gota Zari Lace Cluster, Ajmer",completed,14,Apparel & leather
+Rajasthan,RJ,Jodhpur,"Wooden Handicraft Cluster, Jodhpur",ongoing,16,"Wood, paper & print"
+Sikkim,SK,West District,"Okhrey Carpet Making Cluster, West Sikkim",ongoing,13,Textiles
+Tamil Nadu,TN,Chengalputtu,"Leather Cluster, Pallavaram",ongoing,15,Apparel & leather
+Tamil Nadu,TN,Chennai,Gold Jewellery Cluster,ongoing,32,"Furniture, jewellery & crafts"
+Tamil Nadu,TN,Coimbatore,Gold Jewellery Cluster,ongoing,32,"Furniture, jewellery & crafts"
+Tamil Nadu,TN,Coimbatore,Wet Grinder Industry Cluster,completed,,
+Tamil Nadu,TN,Cuddalore,Ceramic Cluster,completed,23,"Stone, glass & ceramics"
+Tamil Nadu,TN,Dindigul,Coir Rope & Padding Cluster,ongoing,13,Textiles
+Tamil Nadu,TN,Erode,Coir and Coir Products Cluster,completed,13,Textiles
+Tamil Nadu,TN,Erode,"Weaving Cluster, Erode",completed,13,Textiles
+Tamil Nadu,TN,Kancheepuram,Plastic Cluster,completed,22,"Chemicals, pharma & plastics"
+Tamil Nadu,TN,Kancheepuram,"Print Lam Cluster, Sriperumbudur",ongoing,,
+Tamil Nadu,TN,Krishnagiri,Engineering Cluster,completed,28,Machinery & electricals
+Tamil Nadu,TN,Krishnagiri,"Precision Tooling Cluster, Hosur",ongoing,,
+Tamil Nadu,TN,Krishnagiri,"Print and Pack Products Cluster, Hosur",completed,,
+Tamil Nadu,TN,Krishnagiri,Printing Cluster,completed,18,"Wood, paper & print"
+Tamil Nadu,TN,Madurai,Gold Jewellary Cluster,completed,32,"Furniture, jewellery & crafts"
+Tamil Nadu,TN,Madurai,Singai Coir Cluster,completed,13,Textiles
+Tamil Nadu,TN,Namakkal,"Lorry Body Building Cluster, Nammakal",ongoing,,
+Tamil Nadu,TN,Namakkal,"Powerloom Cluster, Namakkal, Rasipuram",ongoing,13,Textiles
+Tamil Nadu,TN,Perambalur,"Fabrication (Agricultural Implements) Cluster, Perambalur, Tamil Nadu.",ongoing,28,Machinery & electricals
+Tamil Nadu,TN,Ramanathapuram,Engineering Cluster,completed,28,Machinery & electricals
+Tamil Nadu,TN,Salem,"Powerloom Cluster, Salem",ongoing,13,Textiles
+Tamil Nadu,TN,Salem,"Printing Cluster, Salem",ongoing,18,"Wood, paper & print"
+Tamil Nadu,TN,Salem,Starch and Sago Cluster,completed,,
+Tamil Nadu,TN,Salem,Steel Product Fabrication Cluster,completed,24,Metals & metal goods
+Tamil Nadu,TN,Salem,"Wooden Furniture Cluster, Salem",completed,16,"Wood, paper & print"
+Tamil Nadu,TN,Thanjavur,Rice Mill Cluster,completed,10,Food & drink
+Tamil Nadu,TN,Thanjavur,Stainless Steel Cluster,completed,24,Metals & metal goods
+Tamil Nadu,TN,The Nilgiris,"Sweater Cluster, Coonoor",ongoing,,
+Tamil Nadu,TN,Thiruvallur,Engineering Cluster,completed,28,Machinery & electricals
+Tamil Nadu,TN,Thiruvallur,"Gate and Grill Cluster, Thiruvallur",ongoing,,
+Tamil Nadu,TN,Thoothukkudi,Saftey Match Industries Cluster,completed,,
+Tamil Nadu,TN,Thoothukkudi,Saftey Match Industries Cluster,completed,,
+Tamil Nadu,TN,Tiruchirappalli,"Gold Jewellary Cluster, Trichy, Trichirapalli",completed,32,"Furniture, jewellery & crafts"
+Tamil Nadu,TN,Tirunelveli,"Jewellery Cluster, Tirunelveli",ongoing,32,"Furniture, jewellery & crafts"
+Tamil Nadu,TN,Tirunelveli,"Rice Mill Cluster, Alangulam",completed,10,Food & drink
+Tamil Nadu,TN,Tirunelveli,"Rice Mill Cluster, keelapavoor",completed,10,Food & drink
+Tamil Nadu,TN,Tirupathur,Card & Board Printing Cluster,ongoing,18,"Wood, paper & print"
+Tamil Nadu,TN,Tirupathur,Saftey Match Industries Cluster,completed,,
+Tamil Nadu,TN,Tiruppur,"Apparel Cluster, Tirupur",ongoing,14,Apparel & leather
+Tamil Nadu,TN,Tiruppur,"Design Cluster, Trippur",ongoing,,
+Tamil Nadu,TN,Tiruppur,"Powerloom Cluster, Palladam",ongoing,13,Textiles
+Tamil Nadu,TN,Tiruppur,"Textile Knitting Cluster, Tiruppur",completed,13,Textiles
+Tamil Nadu,TN,Vellore,"Engineering Cluster, Ranipet, Vellore",completed,28,Machinery & electricals
+Tamil Nadu,TN,Virudhunagar,"Printing Cluster, Sivakasi",completed,18,"Wood, paper & print"
+Tamil Nadu,TN,Virudhunagar,"Readymade Garments (Women) Cluster, Dhalavaipuram",completed,14,Apparel & leather
+Tamil Nadu,TN,Virudhunagar,"Safety Matches, O. Mettupatti, Sattur Virudhunagar",ongoing,20,"Chemicals, pharma & plastics"
+Tamil Nadu,TN,Virudhunagar,Saftey Match Industries Cluster,completed,,
+Tamil Nadu,TN,Virudhunagar,Saftey Match Industries Cluster,completed,,
+Tamil Nadu,TN,Virudhunagar,Saftey Match Industries Cluster,completed,,
+Telangana,TG,Jagtial,Rice Mill Cluster,ongoing,10,Food & drink
+Telangana,TG,Karimnagar,"Gold Ornament Cluster, Karimnagar",ongoing,32,"Furniture, jewellery & crafts"
+Uttar Pradesh,UP,Bareilly,"Readymade Garments Cluster, Bareilly",completed,14,Apparel & leather
+Uttar Pradesh,UP,Bulandshahr,Pottery Cluster,completed,23,"Stone, glass & ceramics"
+Uttar Pradesh,UP,Chandauli,"Rice Mill Cluster, Chandauli",ongoing,10,Food & drink
+Uttar Pradesh,UP,Gorakhpur,"Terracotta Pottery Cluster, Gorakhapur",ongoing,23,"Stone, glass & ceramics"
+Uttar Pradesh,UP,Meerut,Scissors Cluster,completed,,
+Uttar Pradesh,UP,Sant Kabir Nagar,"Brassware Cluster, Bhakhira",ongoing,25,Metals & metal goods
+Uttar Pradesh,UP,Sant Ravidas Nagar (Bhadohi),"Modern Carpet Backing Plant for Tufted Carpets Cluster, Bhadohi",completed,13,Textiles
+Uttar Pradesh,UP,Unnao,"Zari Zardozi Cluster, Unnao",ongoing,14,Apparel & leather
+Uttar Pradesh,UP,Varanasi,"Hi-Tech Silk Weaving Cluster, Varanasi",ongoing,13,Textiles
+Uttarakhand,UT,Hardwar,"Jaggcry & Khandsari Cluster, Haridwar·",ongoing,13,Textiles
+Uttarakhand,UT,Nainital,"Gold Jewellery & Hallmarking Cluster, Haldwani",ongoing,32,"Furniture, jewellery & crafts"
+West Bengal,WB,Bankura,Roofing Tiles Cluster,completed,23,"Stone, glass & ceramics"
+West Bengal,WB,Barddhaman,"Refractory Bricks Cluster, Kulti - Salanpur Area, Burdwan",completed,23,"Stone, glass & ceramics"
+West Bengal,WB,Haora,"Re-Rolling Mills Cluster, Howrah",ongoing,24,Metals & metal goods
+West Bengal,WB,Jalpaiguri,"Lead Acid Battery Cluster, Siliguri",completed,27,Machinery & electricals
+West Bengal,WB,Jalpaiguri,"Plastic Processing Cluster, Dabgram, Rajganj",completed,22,"Chemicals, pharma & plastics"
+West Bengal,WB,Kolkata,Fan Manufacturing Cluster,completed,27,Machinery & electricals
+West Bengal,WB,Maldah,Honey Processing Cluster,completed,10,Food & drink
+West Bengal,WB,South 24 Parganas,"Silver Filigree Cluster, Magrahat",completed,32,"Furniture, jewellery & crafts"
+West Bengal,WB,South 24 Parganas,"Surgical Instruments Industry Cluster, Baruipur",completed,25,Metals & metal goods
+West Bengal,WB,South 24 Parganas,Zari Embroidery Cluster,completed,14,Apparel & leather

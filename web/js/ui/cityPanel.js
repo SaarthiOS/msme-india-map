@@ -3,6 +3,9 @@ import { esc } from "../format.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, registered, informal, manufacturing, crafts, msmeLine, showPanel, hidePanel } from "./infoPanel.js";
 
+// One line at the end of the panel, for the people who run these firms (the map's maker; no tracking on this page).
+const SAARTHI_URL = "https://saarthios.com/for-msmes/?utm_source=msme-india-map&utm_medium=referral&utm_campaign=city-panel";
+
 /**
  * ctx: {w, nation, onClose, onPedia, onState(stateIndex)}
  */
@@ -34,6 +37,7 @@ export function openCityPanel(city, ctx) {
       { title: "Manufacturing", html: manufacturing(city, nation) },
       { title: "Clusters & crafts", html: crafts(city, n) },
     ],
+    after: `<p class="cp-saarthi"><a href="${SAARTHI_URL}" target="_blank" rel="noopener">Run an MSME in ${esc(city.name)}? SaarthiOS builds AI co-workers for Tally and WhatsApp businesses →</a></p>`,
     foot: `A city here is ${city.districts?.length > 1 ? `${city.districts.length} districts` : "a district"}, named after its largest town.
       Sources: Udyam registrations FY${esc((nation.udyam_years || [])[0] || "")}–FY${esc((nation.udyam_years || []).at(-1) || "")} (Ministry of MSME);
       ASUSE 2025 (NSO); SFURTI and MSE-CDP (Ministry of MSME); GI Registry; Census 2011 (manufacturing workers by industry, table B-18,

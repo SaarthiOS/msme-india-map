@@ -5,8 +5,11 @@
   build   [builder ...]  interim → web/data/*.json, in dependency order. Up-to-date
                          builders are skipped (--force rebuilds); --deps also runs
                          the upstream builders of the named ones
+  seo                    write the crawlable pages from web/data: state, district and ranking
+                         pages, CSV downloads, sitemap.xml, and index.html's About section
+                         and JSON-LD (see pipeline/seo/__init__.py)
   check                  validate web/data/*.json and print a data-quality report
-  all                    fetch + process + build everything, then check
+  all                    fetch + process + build everything, then seo, then check
   list                   show sources and builders
   serve                  serve web/ on http://127.0.0.1:8765
   package                build usaciv.zip: the site to upload, with the source code inside
@@ -144,6 +147,17 @@ def cmd_build(names, force=False, with_deps=False, builders=None):
         print(f"    done in {time.time() - t:.1f}s")
 
 
+def cmd_seo():
+    from . import seo
+
+    t = time.time()
+    print("[seo] crawlable pages")
+    c = seo.build()
+    print(f"    {c['states']} states, {c['districts']} districts, {c['rankings']} rankings, {c['csv']} CSVs, "
+          f"sitemap {c['sitemap_urls']} URLs; {c['written']} files written, {c['removed']} removed "
+          f"in {time.time() - t:.1f}s")
+
+
 def cmd_check() -> int:
     from . import check
 
@@ -168,7 +182,7 @@ def cmd_serve(port=8765):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="pipeline", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("command", choices=["fetch", "process", "build", "check", "all", "list", "serve", "package"])
+    p.add_argument("command", choices=["fetch", "process", "build", "seo", "check", "all", "list", "serve", "package"])
     p.add_argument("names", nargs="*")
     p.add_argument("--force", action="store_true", help="fetch: re-download even if cached; build: rebuild even if up to date")
     p.add_argument("--deps", action="store_true", help="build: also run upstream builders of the named ones")
@@ -182,12 +196,15 @@ def main(argv=None):
         cmd_process(a.names)
     elif a.command == "build":
         cmd_build(a.names, a.force, a.deps)
+    elif a.command == "seo":
+        cmd_seo()
     elif a.command == "check":
         sys.exit(cmd_check())
     elif a.command == "all":
         cmd_fetch([], a.force)
         cmd_process([])
         cmd_build([], a.force)
+        cmd_seo()
         if cmd_check():  # WARNs are reported but don't fail the run; FAILs do
             sys.exit(1)
     elif a.command == "list":

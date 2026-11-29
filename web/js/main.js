@@ -21,6 +21,7 @@ import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
 import { initLegal } from "./app/legal.js";
+import { initAbout } from "./app/about.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -114,6 +115,7 @@ async function main() {
   const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states });
   const help = initHelp();
   const legal = initLegal();
+  const about = initAbout({ onLegal: () => legal.open() });
 
   // --- static layer cache ----------------------------------------------------------------------------------------
   // Tiles, glyphs, rivers, borders, labels and resources are rendered into an offscreen canvas covering the view
@@ -1024,6 +1026,11 @@ async function main() {
 
   document.getElementById("btn-help").onclick = () => help.toggle();
   document.getElementById("btn-legal").onclick = () => legal.toggle();
+  // The footer's "About this map" opens the dialog in place: following its #about href would reset the lens.
+  document.getElementById("about-link")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    about.open();
+  });
   // A #legal link followed from within the page (a hash change, no reload) opens the disclaimer too.
   window.addEventListener("hashchange", () => {
     if (new URLSearchParams(location.hash.replace(/^#/, "")).has("legal")) legal.open();
@@ -1310,6 +1317,7 @@ async function main() {
   function escape() {
     if (help.isOpen) return help.close();
     if (legal.isOpen) return legal.close();
+    if (about.isOpen) return about.close();
     if (search.isOpen) return search.close();
     if (share.isOpen) return share.close();
     if (reports.isOpen) return reports.close();
@@ -1326,12 +1334,12 @@ async function main() {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if ((e.metaKey || e.ctrlKey) && !e.altKey && k === "k") {
       e.preventDefault();
-      if (!help.isOpen && !legal.isOpen && !pedia.isOpen) search.focus();
+      if (!help.isOpen && !legal.isOpen && !about.isOpen && !pedia.isOpen) search.focus();
       return;
     }
     if (k === "Escape") { escape(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
-    if (legal.isOpen) return; // the disclaimer keeps the keyboard (Tab, Esc, scrolling)
+    if (legal.isOpen || about.isOpen) return; // a reading dialog keeps the keyboard (Tab, Esc, scrolling)
     if (k === "?") { e.preventDefault(); help.toggle(); return; }
     if (help.isOpen || pedia.isOpen) return;
     if (k === "/") {
@@ -1491,6 +1499,7 @@ async function main() {
     const isHome = !["city", "state", "advisor", "view", "at"].some((k) => h.get(k));
     if (isHome) startReveal(); // the opening: the lens's districts light up, highest first
     if (h.has("legal")) legal.open(); // #legal links straight to the disclaimer
+    else if (h.has("about")) about.open(); // #about (the crawlable pages link here) opens "About this map"
     else if (!["city", "state", "advisor", "view"].some((k) => h.get(k))) {
       dock.openPicker(false);
       if (isHome) goStart(); // re-fit beside the picker

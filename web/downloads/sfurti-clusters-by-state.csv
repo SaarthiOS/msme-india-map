@@ -1,0 +1,513 @@
+state,state_code,district,cluster,sector,artisans,status
+Andaman and Nicobar Islands,AN,South Andaman,Andaman Coir Cluster,Coir,400,Under Implementation
+Andhra Pradesh,AP,Chittoor,Chitoor Tamarind Cluster,Agro,1377,Functional
+Andhra Pradesh,AP,Chittoor,Kalamkari Cluster,Textile,300,Functional
+Andhra Pradesh,AP,East Godavari,"Agro Industry, Horticulture & Floriculture Produce And Process Cluster",Agro,776,Functional
+Andhra Pradesh,AP,East Godavari,Amlapuram Coir Cluster,Coir,1060,Functional
+Andhra Pradesh,AP,East Godavari,Jonnada Food Processing Cluster,Agro,461,Functional
+Andhra Pradesh,AP,East Godavari,Kadiyapulanka Coir Cluster,Coir,1000,Functional
+Andhra Pradesh,AP,Guntur,Mangalgiri Gold Jewellery Cluster,Handicraft,1017,Functional
+Andhra Pradesh,AP,Guntur,Phirangipuram Spice Cluster,Agro,1007,Functional
+Andhra Pradesh,AP,Kadapa(YSR),Pulivendula Banana Processing Cluster,Agro,823,Functional
+Andhra Pradesh,AP,Krishna,Kondapalli Wooden Toy Cluster,Handicraft,201,Functional
+Andhra Pradesh,AP,Visakhapatnam,Chinthapalli Turmeric Cluster,Agro,712,Under Implementation
+Andhra Pradesh,AP,Visakhapatnam,Vishakhapatnam Coffee Cluster,Agro,500,Functional
+Andhra Pradesh,AP,Vizianagaram,L. Kota Sesame Processing Cluster,Agro,847,Functional
+Andhra Pradesh,AP,Vizianagaram,The Vizainagaram Cluster,Coir,400,Functional
+Andhra Pradesh,AP,Vizianagaram,Vizianagarm Gold Jewelry Cluster,Handicraft,1008,Functional
+Arunachal Pradesh,AR,East Siang,Eri Silk Cluster,Khadi,224,Functional
+Arunachal Pradesh,AR,Lower Subansiri,Handloom & Traditional Dress Making Cluster,Textile,225,Functional
+Arunachal Pradesh,AR,Namsai,"Aloe Vera, Turmeric Moring And Mushroom Value Addition Cluster",Agro,575,Functional
+Assam,AS,Baksa,Manas Endi Silk Diversified Mini Cluster,Textile,550,Functional
+Assam,AS,Barpeta,Barpeta Brass Metal Traditional Mini Cluster,Handicraft,544,Functional
+Assam,AS,Barpeta,Chenga Traditional Dress Making And Weaving Cluster,Textile,672,Functional
+Assam,AS,Biswanath,Chaiduar Artistic Textile Craft Cluster,Textile,615,Under Implementation
+Assam,AS,Bongaigaon,Birangana Agro Processing Cluster,Agro,500,Functional
+Assam,AS,Cachar,Tapang Shitalpati Cluster,Handicraft,615,Functional
+Assam,AS,Darrang,Traditional Dress Making & Embroidery Cluster,Textile,350,Functional
+Assam,AS,Dhemaji,Dhemaji Traditional Embroidery Cluster,Textile,250,Functional
+Assam,AS,Dhemaji,Machkhowa Red Rice And Allied Agro Cluster,Agro,800,Functional
+Assam,AS,Dhubri,Chapar Terracota Cluster,Handicraft,432,Functional
+Assam,AS,Dibrugarh,Dhemechi Organic Green Tea Cluster,Agro,700,Functional
+Assam,AS,Dibrugarh,The Moran Weaving & Rmg Cluster,Textile,695,Functional
+Assam,AS,Goalpara,Balijana Dress Making & Handicraft Cluster,Textile,250,Functional
+Assam,AS,Goalpara,Kuchdhuwa Turmeric Cluster,Agro,700,Functional
+Assam,AS,Goalpara,Sitalpati Cluster,Handicraft,550,Functional
+Assam,AS,Golaghat,Bosa Kumar Gaon Pottery Cluster,Handicraft,128,Functional
+Assam,AS,Jorhat,Majuli Handicraft Endi Silk Diversified Handloom Cluster,Textile,252,Functional
+Assam,AS,Kamrup,Artistic Textiles Cluster,Textile,300,Functional
+Assam,AS,Kamrup,Brass Metal Cluster,Handicraft,500,Functional
+Assam,AS,Kamrup,"Chayani Barduar Spices Cluster, Kamrup, Assam",Agro,641,Functional
+Assam,AS,Kamrup,Chaygaon Agro Cluster,Agro,641,Functional
+Assam,AS,Kamrup,Demoria Cluster,Textile,550,Functional
+Assam,AS,Kamrup,Mirza Diversified Mini Cluster,Textile,544,Functional
+Assam,AS,Kamrup,Psk Silk Khadi Cluster,Khadi,261,Functional
+Assam,AS,Karbi Anglong East,Lumbajong Ginger And Turmeric Cluster,Agro,614,Functional
+Assam,AS,Kokrajhar,Kokrajhar Textiles Cluster,Textile,350,Functional
+Assam,AS,Lakhimpur,Gorchiga Traditional Handloom Cluster,Textile,409,Functional
+Assam,AS,Lakhimpur,Lakhimpur Silk Cluster,Khadi,400,Functional
+Assam,AS,Majuli,"Rengam Hand Woven Readymade Cluster, Majuli, Assam",Textile,764,Functional
+Assam,AS,Morigaon,Morigaon Textiles Cluster,Textile,350,Functional
+Assam,AS,Nagaon,Kaliabor Silk Cluster,Textile,300,Functional
+Assam,AS,Nalbari,Pendur Cluster,Coir,550,Functional
+Assam,AS,Nalbari,Sawantwadi Cluster,Coir,500,Under Implementation
+Assam,AS,Sivasagar,Jerenga Meteka Craft Cluster,Handicraft,715,Functional
+Assam,AS,Sonitpur,Naharbari Tea Cluster,Agro,1981,Functional
+Assam,AS,Tinsukia,Rampur Tea Cluster,Agro,530,Under Implementation
+Assam,AS,Udalguri,Udalgiri Textiles Cluster,Textile,300,Functional
+Bihar,BR,Aurangabad,Hand Knotted Carpet Cluster,Textile,725,Functional
+Bihar,BR,Gaya,Mushroom And Baby Corn Processing And Value Addition Cluster,Agro,799,Functional
+Bihar,BR,Madhubani,Makhana Processing And Value Addition Cluster,Agro,878,Functional
+Bihar,BR,Madhubani,The Traditional Painting Cluster,Handicraft,600,Functional
+Bihar,BR,Muzaffarpur,Khudani Agro Producer Cluster,Agro,501,Functional
+Bihar,BR,Muzaffarpur,Lac Cluster Muzaffarpur Bihar,Handicraft,829,Functional
+Bihar,BR,Nalanda,Nalanda Embroidery Cluster,Textile,364,Under Implementation
+Bihar,BR,Purnia,Jute & Banana Natural Fiber Cluster,Handicraft,1000,Functional
+Bihar,BR,Rohtas,Rohtas Pottery Cluster,Handicraft,150,Functional
+Bihar,BR,Vaishali,Katarmala Beekeeping Cluster,Agro,330,Under Implementation
+Chhattisgarh,CT,Bastar,Bastar Handicraft Cluster,Handicraft,600,Functional
+Chhattisgarh,CT,Bilaspur,Bamboo Craft Cluster Bilaspur,Handicraft,927,Functional
+Chhattisgarh,CT,Dakshin Bastar Dantewada,Dantewada Herbal Cluster,Agro,650,Under Implementation
+Chhattisgarh,CT,Korba,Bamboo Craft Cluster Korba,Handicraft,903,Functional
+Chhattisgarh,CT,Raipur,Bastar Dry Flower Cluster,Handicraft,389,Functional
+Gujarat,GJ,Ahmadabad,Bagodara Embroidery And Applique Cluster,Textile,500,Functional
+Gujarat,GJ,Ahmadabad,Imperial Agarbatti Processing,Handicraft,461,Under Implementation
+Gujarat,GJ,Ahmadabad,"Weaving, Printing And Jewelry Cluster",Textile,874,Functional
+Gujarat,GJ,Anand,Tarapur Coir Cluster,Coir,500,Functional
+Gujarat,GJ,Banas Kantha,Banaskantha Cluster,Coir,500,Functional
+Gujarat,GJ,Bharuch,Sujani (Quilt) Cluster,Textile,418,Functional
+Gujarat,GJ,Mahesana,Kalakruti Garment Apparel Cluster,Textile,309,Functional
+Gujarat,GJ,Narmada,Tilakwada Bamboo Craft Cluster,Bamboo,415,Functional
+Gujarat,GJ,Navsari,Cane & Bamboo Cluster Gujarat,Bamboo,250,Under Implementation
+Gujarat,GJ,Navsari,Patch Work And Embroidery Cluster,Textile,455,Functional
+Gujarat,GJ,Surat,Blacksmithy & Agri Tools Cluster,Handicraft,498,Functional
+Gujarat,GJ,Surendranagar,Embroidery & Stitching Cluster Gujarat,Textile,600,Functional
+Gujarat,GJ,Tapi,Tapi Bamboo Cluster,Bamboo,512,Functional
+Gujarat,GJ,The Dangs,Dang Bamboo Cluster,Bamboo,252,Under Implementation
+Haryana,HR,Hisar,Hissar Zari Juti Cluster,Textile,500,Under Implementation
+Haryana,HR,Jind,"Carpet, Durry And Home Furnishing Cluster",Textile,761,Functional
+Haryana,HR,Panipat,The Craft Cluster,Handicraft,329,Functional
+Haryana,HR,Sonipat,Embroidery With Furniture & Stitching Cluster,Textile,847,Functional
+Haryana,HR,Sonipat,Moringa Paper Production And Value Addition Cluster,Handicraft,509,Functional
+Himachal Pradesh,HP,Lahul & Spiti,Gondla Cut Flower Cluster,Handicraft,126,Functional
+Himachal Pradesh,HP,Lahul & Spiti,Shansha Cut Flower Cluster,Handicraft,225,Functional
+Himachal Pradesh,HP,Sirmaur,Sirmour Beekeeping Cluster,Agro,300,Under Implementation
+Himachal Pradesh,HP,Sirmaur,Triloki Enriched Composting/ Vermi Composting Cluster,Agro,200,Functional
+Jammu and Kashmir,JK,Anantnag,The Weaving Cluster Anantnag,Textile,651,Functional
+Jammu and Kashmir,JK,Badgam,The Weaving Cluster Budgam,Textile,500,Functional
+Jammu and Kashmir,JK,Baramula,The Baramulla Pattan Weaving Cluster,Textile,236,Under Implementation
+Jammu and Kashmir,JK,Doda,Kailash Kund Sudh Mahadev Bee Keeping Cluster,Honey,300,Under Implementation
+Jammu and Kashmir,JK,Pulwama,The Pampore Cluster,Textile,236,Under Implementation
+Jammu and Kashmir,JK,Ramban,Banihal Bee Keeping Cluster,Honey,157,Under Implementation
+Jammu and Kashmir,JK,Samba,Masterjee Bee Keeping Cluster,Honey,164,Under Implementation
+Jammu and Kashmir,JK,Srinagar,The Srinagar Honey Cluster,Honey,1200,Under Implementation
+Jharkhand,JH,Bokaro,Annatdev Woodcraft Producer Company Limited,Handicraft,150,Functional
+Jharkhand,JH,Deoghar,Santhal Pragana Khadi Cluster,Textile,681,Functional
+Jharkhand,JH,Godda,Bassantrai Badge And Embroidery Producer Company Limited,Textile,207,Functional
+Jharkhand,JH,Gumla,Gumla Honey & Food Processing Major Cluster,Agro,800,Functional
+Jharkhand,JH,Gumla,Lac And Other Ntfp Processing Cluster,Handicraft,500,Functional
+Jharkhand,JH,Hazaribagh,Bishnugarh Brass & Bronze Cluster,Handicraft,832,Under Implementation
+Jharkhand,JH,Hazaribagh,Kariyatpur Brass Manufacturing Private Limited,Handicraft,266,Functional
+Jharkhand,JH,Kodarma,Koderma Agarbatti Mini Cluster,Handicraft,250,Under Implementation
+Jharkhand,JH,Lohardaga,Honey Processing Cluster,Honey,250,Functional
+Jharkhand,JH,Pashchimi Singhbhum,Bamboo Craft Cluster,Handicraft,1048,Functional
+Jharkhand,JH,Purbi Singhbhum,Anjeneya Bamboo Cluster,Bamboo,405,Functional
+Jharkhand,JH,Ramgarh,Bamboo Craft Cluster Ramgarh Jharkhand,Bamboo,820,Functional
+Jharkhand,JH,Ramgarh,Gold & Silver Jewellery Cluster,Handicraft,500,Functional
+Jharkhand,JH,Ranchi,Bamboo Crafts Cluster,Bamboo,698,Functional
+Jharkhand,JH,Ranchi,Bundu Lac Farming & Processing Cluster,Handicraft,500,Under Implementation
+Karnataka,KA,Belgaum,Athani Leather Cluster,Handicraft,489,Functional
+Karnataka,KA,Belgaum,Bijapur Khadi Cluster,Textile,503,Functional
+Karnataka,KA,Belgaum,Hudli Khadi Cluster,Textile,730,Functional
+Karnataka,KA,Bellary,Sandur Khadi Cluster,Textile,847,Under Implementation
+Karnataka,KA,Bidar,Bidar Readymade Cluster,Textile,495,Functional
+Karnataka,KA,Bidar,Bidar Wood Carving Mini Cluster,Handicraft,350,Functional
+Karnataka,KA,Bijapur,Bijapur Broom Cluster,Agro,338,Under Implementation
+Karnataka,KA,Chamarajanagar,Br Hills Wild Bee Honey Cluster,Honey,560,Functional
+Karnataka,KA,Chikkaballapura,Sidhalgatta Khadi Cluster,Textile,300,Functional
+Karnataka,KA,Chikkaballapura,Zari & Multi Product Cluster,Textile,1150,Under Implementation
+Karnataka,KA,Chitradurga,Chitradurga Leather Cluster,Handicraft,1017,Under Implementation
+Karnataka,KA,Davanagere,Harihara Khadi Cluster,Textile,501,Functional
+Karnataka,KA,Hassan,Hassan (Haralkatta),Coir,500,Functional
+Karnataka,KA,Hassan,Javagal Coir Cluster,Coir,500,Functional
+Karnataka,KA,Kolar,Kallandur Pottery Cluster,Handicraft,367,Functional
+Karnataka,KA,Mandya,Kadaluru Coir Cluster,Coir,820,Under Implementation
+Karnataka,KA,Ramanagara,Channapatna Lacware Toy Cluster,Handicraft,250,Functional
+Karnataka,KA,Shimoga,Sagara Woodcrafts Cluster,Handicraft,580,Under Implementation
+Karnataka,KA,Shimoga,Shivmoga Natural Dyed Handloom Cluster,Textile,459,Functional
+Karnataka,KA,Tumkur,Cheluru Coir Cluster,Coir,800,Functional
+Karnataka,KA,Tumkur,Koratagere Coir Cluster,Coir,825,Under Implementation
+Karnataka,KA,Tumkur,Shri Ganganathswamy Coir Cluster,Coir,752,Under Implementation
+Karnataka,KA,Tumkur,Tumkur Coir Cluster,Coir,2500,Functional
+Karnataka,KA,Udupi,Jack Fruit Processing Cluster,Agro,536,Under Implementation
+Karnataka,KA,Uttara Kannada,Ankola Beekeeping Cluster,Agro,210,Functional
+Karnataka,KA,Uttara Kannada,Honnawar Beekeeping Cluster,Honey,231,Functional
+Karnataka,KA,Uttara Kannada,Kumta Uttara Kannada Cluster,Coir,500,Functional
+Karnataka,KA,Uttara Kannada,Sirsi Pepper And Cardamom Spices Cluster,Agro,1014,Functional
+Karnataka,KA,Yadgir,Yadgiri Agarbatti Cluster,Handicraft,390,Functional
+Kerala,KL,Alappuzha,Ambalapuzha Coir Development Society,Coir,368,Functional
+Kerala,KL,Kannur,Kannur Beekeeping Cluster,Agro,400,Functional
+Kerala,KL,Kasaragod,Kasaragod Beekeeping Cluster,Agro,579,Functional
+Kerala,KL,Kozhikode,Balusserry Coir Cluster,Coir,500,Functional
+Kerala,KL,Malappuram,The Kerala Cluster For Flavoured Coconut Milk And Virgin Coconut Oil,Agro,750,Functional
+Kerala,KL,Pathanamthitta,Mallapally Beekeeping Cluster,Honey,538,Under Implementation
+Kerala,KL,Thiruvananthapuram,Foot & Floor-Mat Cluster,Handicraft,500,Functional
+Kerala,KL,Thiruvananthapuram,Neyyattinkara Coir Cluster,Coir,2000,Functional
+Kerala,KL,Thrissur,Guruvayoor Handicrafts Cluster,Handicraft,300,Functional
+Kerala,KL,Thrissur,Haripada Coir Cluster,Coir,3000,Functional
+Madhya Pradesh,MP,Alirajpur,Jobat Natural Dye Cluster,Textile,300,Functional
+Madhya Pradesh,MP,Ashoknagar,Chanderi Cluster,Textile,362,Functional
+Madhya Pradesh,MP,Balaghat,Balaghat Agro Cluster,Agro,501,Functional
+Madhya Pradesh,MP,Balaghat,Balaghat Incense Products Cluster,Handicraft,484,Functional
+Madhya Pradesh,MP,Balaghat,Bamboo Based Indigenous Toys Cluster,Bamboo,760,Functional
+Madhya Pradesh,MP,Balaghat,Lac Processing And Value Addition Cluster,Handicraft,250,Functional
+Madhya Pradesh,MP,Barwani,Soft Toys Cluster,Handicraft,1005,Under Implementation
+Madhya Pradesh,MP,Betul,Bamboo Cluster,Bamboo,817,Functional
+Madhya Pradesh,MP,Betul,"Terracotta Cluster, Patouhapura, Sahahpur, Betul",Handicraft,509,Functional
+Madhya Pradesh,MP,Bhopal,Embroidery Zardozi And Stitching Cluster,Textile,850,Functional
+Madhya Pradesh,MP,Bhopal,Stitching And Surafce Ornamentation Women's Cluster,Textile,230,Functional
+Madhya Pradesh,MP,Burhanpur,Burhanpur Bamboo Cluster,Bamboo,500,Functional
+Madhya Pradesh,MP,Chhindwara,Aliwada Cluster,Agro,1500,Under Implementation
+Madhya Pradesh,MP,Chhindwara,Bamboo Craft Cluster Chhindwara,Handicraft,891,Functional
+Madhya Pradesh,MP,Chhindwara,Magtha Weaving Cluster,Textile,915,Functional
+Madhya Pradesh,MP,Dewas,Terracotta Cluster,Handicraft,223,Functional
+Madhya Pradesh,MP,Dhar,Handlooms And Handicrafts Cluster,Textile,324,Functional
+Madhya Pradesh,MP,Dindori,Beaten Metal Craft Cluster Samnapur,Handicraft,210,Under Implementation
+Madhya Pradesh,MP,Dindori,Cold Press Oil Cluster,Agro,519,Functional
+Madhya Pradesh,MP,Dindori,Lantana And Bamboo Cluster,Bamboo,410,Functional
+Madhya Pradesh,MP,Harda,Bamboo Craft Cluster,Handicraft,401,Functional
+Madhya Pradesh,MP,Hoshangabad,Bamboo And Pottery Mini Cluster,Bamboo,474,Functional
+Madhya Pradesh,MP,Hoshangabad,Embroidery And Carpet Making Cluster,Textile,230,Functional
+Madhya Pradesh,MP,Hoshangabad,Silk Handicraft Handloom Cluster,Textile,403,Functional
+Madhya Pradesh,MP,Indore,Indore Mahila Garment Leather Toys And Jute Product Cluster,Khadi,332,Under Implementation
+Madhya Pradesh,MP,Jabalpur,Embroidery And Zari Zardozi Cluster,Textile,844,Functional
+Madhya Pradesh,MP,Katni,Embroidered Fashion Clothing And Accessories Cluster,Textile,407,Functional
+Madhya Pradesh,MP,Khandwa (East Nimar),Bamboo Craft Cluster Khandwa,Handicraft,441,Functional
+Madhya Pradesh,MP,Khandwa (East Nimar),Jute Craft Cluster,Handicraft,411,Functional
+Madhya Pradesh,MP,Khargone (West Nimar),Kasaravad Art Cluster,Textile,407,Functional
+Madhya Pradesh,MP,Mandla,Traditional Indian Bamboo And Wood Based Toys Cluster,Bamboo,776,Under Implementation
+Madhya Pradesh,MP,Narsimhapur,Narsinghpur Jaggery Cluster,Agro,815,Functional
+Madhya Pradesh,MP,Raisen,"Zari Zardosi, Silaai Kadhaai Cluster",Textile,418,Functional
+Madhya Pradesh,MP,Ratlam,Bamboo Craft And Bamboo Toys Cluster,Bamboo,701,Under Implementation
+Madhya Pradesh,MP,Satna,Chitrakoot Herbal Product Cluster,Agro,500,Functional
+Madhya Pradesh,MP,Sehore,Toy Cluster Budni,Handicraft,374,Functional
+Madhya Pradesh,MP,Sehore,Wood Based Traditional Indian Toys And Associated Fabric Based Accessories Cluster,Handicraft,812,Under Implementation
+Madhya Pradesh,MP,Seoni,Bamboo Value Addition And Zero-Waste Agarbatti Cluster,Bamboo,1006,Under Implementation
+Madhya Pradesh,MP,Shajapur,Soft Toys And Sportswear Cluster,Handicraft,755,Functional
+Madhya Pradesh,MP,Sidhi,Carpet Cluster Hatwa,Textile,520,Functional
+Madhya Pradesh,MP,Tikamgarh,Wood Based Toys Cluster,Handicraft,703,Under Implementation
+Madhya Pradesh,MP,Ujjain,Batik And Block Printing Cluster,Textile,414,Functional
+Madhya Pradesh,MP,Ujjain,Incense Stick And Capmhor Cluster,Handicraft,423,Functional
+Madhya Pradesh,MP,Vidisha,Moringa Value Chain And Vermicomposting Cluster,Agro,341,Functional
+Madhya Pradesh,MP,Vidisha,Stiching Embroidery Cluster,Textile,410,Functional
+Maharashtra,MH,Amravati,Bamboo Craft Cluster Amravati,Bamboo,945,Functional
+Maharashtra,MH,Amravati,Honey And Khawa Value Added Multi Product Processing Cluster,Agro,620,Functional
+Maharashtra,MH,Aurangabad,"Spice Processing, Aurangabad",Agro,950,Functional
+Maharashtra,MH,Bhandara,Dairy Development,Agro,750,Under Implementation
+Maharashtra,MH,Bhandara,Sakoli Bamboo Cluster,Bamboo,426,Functional
+Maharashtra,MH,Bid,Beed Banjara Handicraft Cluster,Textile,250,Functional
+Maharashtra,MH,Chandrapur,Bhadrwati Terracotta Cluster,Handicraft,201,Under Implementation
+Maharashtra,MH,Chandrapur,Embroidery & Stitching Cluster Maharashtra,Textile,900,Functional
+Maharashtra,MH,Hingoli,The Multi Product Cluster,Agro,532,Under Implementation
+Maharashtra,MH,Jalna,Multi Product Processing Cluster,Agro,655,Functional
+Maharashtra,MH,Kolhapur,Kolhapur Traditional Jewellery Cluster,Handicraft,321,Functional
+Maharashtra,MH,Nagpur,Dragon Palace Garments Cluster,Textile,300,Under Implementation
+Maharashtra,MH,Nagpur,Readymade Garment Cluster,Textile,533,Functional
+Maharashtra,MH,Nagpur,Zari Embroidery And Stitching Cluster,Textile,408,Functional
+Maharashtra,MH,Nashik,Nashik Pottery Cluster,Handicraft,516,Under Implementation
+Maharashtra,MH,Nashik,"Paithini Saree, Embroidery And Stitching Cluster",Textile,1022,Functional
+Maharashtra,MH,Parbhani,Plush Toys Cluster,Handicraft,1050,Under Implementation
+Maharashtra,MH,Pune,Sundarban Fruit And Vegetable Processing Cluster,Agro,404,Functional
+Maharashtra,MH,Pune,Sus Cotton Cluster,Textile,1055,Functional
+Maharashtra,MH,Satara,Mahabaleshwar Bee Keeping Cluster,Agro,470,Functional
+Maharashtra,MH,Sindhudurg,Bamboo Processing Major Cluster,Bamboo,250,Functional
+Maharashtra,MH,Sindhudurg,Jijamata Fruit Processing Cluster,Agro,523,Functional
+Maharashtra,MH,Sindhudurg,Mangaon Bamboo Processing Cluster,Bamboo,400,Under Implementation
+Maharashtra,MH,Solapur,Solapur Broom & Allied Products Cluster,Handicraft,240,Under Implementation
+Maharashtra,MH,Wardha,Wardha Bamboo Cluster,Bamboo,229,Under Implementation
+Maharashtra,MH,Washim,Pandit Deen Dayal Upadhyay Tribal Womens Bibba Processing Cluster,Handicraft,950,Functional
+Maharashtra,MH,Yavatmal,Bhandara Forest Based Lac Processing Cluster,Handicraft,557,Functional
+Manipur,MN,Chandel,Cane & Bamboo Cluster Manipur,Bamboo,500,Functional
+Manipur,MN,Churachandpur,Churachandpur Agro Cluster,Agro,281,Functional
+Manipur,MN,Churachandpur,Churachandpur Aromatic Cluster,Agro,860,Functional
+Manipur,MN,Churachandpur,Indigenous Farmers Organic Spice Cluster,Agro,552,Under Implementation
+Manipur,MN,Churachandpur,Lamka Spices And Oleoresin Cluster,Agro,870,Under Implementation
+Manipur,MN,Imphal East,Cane And Bamboo Furniture Making And Cane Processing Cluster,Bamboo,250,Functional
+Manipur,MN,Imphal East,Kauna Processing Cluster,Handicraft,200,Functional
+Manipur,MN,Imphal East,Ningomthong Reed Cluster,Handicraft,316,Functional
+Manipur,MN,Imphal East,Pineapple Processing And Value Addition Cluster Manipur,Agro,500,Functional
+Manipur,MN,Imphal East,Wood Based Furniture Cluster,Handicraft,250,Functional
+Manipur,MN,Imphal West,Beekeeping Cluster Imphal West,Honey,500,Functional
+Manipur,MN,Imphal West,Handicrafts Handloom And Embroidery Cluster,Textile,502,Under Implementation
+Manipur,MN,Imphal West,Kangmong Agro Cluster,Agro,220,Functional
+Manipur,MN,Imphal West,Wood Carving And Carpentry Cluster,Handicraft,500,Functional
+Manipur,MN,Imphal West,Woven Textile And Garment Manufacturing Cluster,Textile,500,Functional
+Manipur,MN,Kakching,Food And Spice Processing Cluster,Agro,529,Functional
+Manipur,MN,Kangpokpi,Kangpokpi Pineapple Processing Cluster,Agro,700,Functional
+Manipur,MN,Senapati,Mao Bee Keeping Cluster,Agro,300,Under Implementation
+Manipur,MN,Tamenglong,Cane & Bamboo Furniture & Utility Product Cluster,Bamboo,372,Functional
+Manipur,MN,Tamenglong,Impa Handloom & Handicraft Cluster,Textile,345,Functional
+Manipur,MN,Tengnoupal,Tengnoupal Ginger Processing Cluster,Agro,646,Under Implementation
+Manipur,MN,Thoubal,Honey Processing And Vermicomposting Cluster,Honey,250,Functional
+Manipur,MN,Thoubal,Traditional Embroidery Cluster,Textile,450,Functional
+Manipur,MN,Ukhrul,Medicinal Herbs Extraction Unit With Associated Production Cluster,Agro,1500,Functional
+Manipur,MN,Ukhrul,Ukhrul Lemon And Banana Processing Cluster,Agro,769,Under Implementation
+Manipur,MN,Ukhrul,Wino Bazaar Weaving Cluster,Textile,600,Under Implementation
+Meghalaya,ML,East Jaintia Hills,Oyester Mushroom Cluster,Agro,601,Functional
+Meghalaya,ML,North Garo Hills,Wapungskur Agro Cluster,Agro,206,Functional
+Meghalaya,ML,Ribhoi,Umdiar Agro Cluster,Agro,216,Functional
+Meghalaya,ML,South West Khasi Hills,Nonglang Agro Cluster,Agro,249,Functional
+Meghalaya,ML,West Garo Hills,Cane & Bamboo Cluster Selsella,Bamboo,241,Functional
+Meghalaya,ML,West Jaintia Hills,Sohpoh Agro Cluster,Agro,250,Functional
+Mizoram,MZ,Mamit,Reiek Multi Farming Cluster,Agro,304,Functional
+Nagaland,NL,Dimapur,Dimapur Bamboo & Textiles Cluster,Bamboo,300,Functional
+Nagaland,NL,Dimapur,Nagaland Shiitake Mushroom And Other Food Processing Cluster,Agro,300,Under Implementation
+Nagaland,NL,Dimapur,Toys And Naga Tribal Jewellery Cluster,Handicraft,270,Under Implementation
+Nagaland,NL,Kiphire,Agribusiness Cluster,Agro,500,Functional
+Nagaland,NL,Mokokchung,Bamboo & Cane Craft Cluster,Bamboo,250,Functional
+Nagaland,NL,Mokokchung,Pineapple Processing And Value Addition Cluster Nagaland,Agro,250,Functional
+Nagaland,NL,Phek,Thipuzumi Kiwi And Allied Food Processing Cluster,Agro,567,Functional
+Nagaland,NL,Zunheboto,Cane & Bamboo Processing And Furniture Making Cluster,Bamboo,280,Functional
+Nagaland,NL,Zunheboto,"Turmeric, Ginger And Moringa Processing Cluster",Agro,600,Functional
+Odisha,OR,Anugul,Athamalik Handloom Cluster,Textile,374,Functional
+Odisha,OR,Anugul,Cashew Cluster Producers Promotion And Development Trust,Agro,719,Under Implementation
+Odisha,OR,Anugul,Mahidharpur Deshi Cow Milk (A2) Processing Cluster,Agro,836,Under Implementation
+Odisha,OR,Baleshwar,Barbaria Bamboo Cluster,Bamboo,690,Under Implementation
+Odisha,OR,Baleshwar,Bhograi Coir Cluster,Coir,559,Under Implementation
+Odisha,OR,Baleshwar,Kalyani Jute Cluster,Handicraft,502,Functional
+Odisha,OR,Baleshwar,Nilgiri Deshi Milk (A2) Processing Cluster,Agro,1511,Under Implementation
+Odisha,OR,Baleshwar,Puffed Rice Cluster,Agro,502,Functional
+Odisha,OR,Baleshwar,The Stone Carving Cluster,Handicraft,550,Functional
+Odisha,OR,Bargarh,Badanki Mahua Processing Cluster,Agro,1105,Under Implementation
+Odisha,OR,Bhadrak,Applique And Allied Cluster,Textile,270,Functional
+Odisha,OR,Bhadrak,Bhadrak Agro (Jaggery) Processing Cluster,Agro,900,Under Implementation
+Odisha,OR,Bhadrak,Bhandaripokhari Agarbatti Cluster,Handicraft,300,Functional
+Odisha,OR,Cuttack,Bahugram Jute Cluster,Handicraft,500,Under Implementation
+Odisha,OR,Cuttack,Banki Aromatic Products Cluster,Agro,1756,Functional
+Odisha,OR,Cuttack,Bhatimunda Bell Metal Cluster,Handicraft,600,Under Implementation
+Odisha,OR,Cuttack,Maniabandha Handloom Cluster,Textile,550,Functional
+Odisha,OR,Cuttack,Silver Filigree Cluster,Handicraft,450,Functional
+Odisha,OR,Dhenkanal,Chandrashekar Groundnut Cluster,Agro,770,Functional
+Odisha,OR,Dhenkanal,Dhenkanal Bamboo Cluster,Bamboo,500,Functional
+Odisha,OR,Dhenkanal,Dhenkanal Tuber Crops Processing Cluster,Agro,810,Under Implementation
+Odisha,OR,Dhenkanal,Hindol Date & Palmyrah Palm Gur Cluster,Agro,220,Under Implementation
+Odisha,OR,Dhenkanal,Sai Honeybee Keeping Processing Cluster,Honey,641,Under Implementation
+Odisha,OR,Dhenkanal,Vegetable & Food Processing Cluster,Agro,617,Functional
+Odisha,OR,Gajapati,Chheligada Maize Cluster,Agro,729,Functional
+Odisha,OR,Gajapati,Gajapati Millet And Dal Processing Cluster,Agro,810,Under Implementation
+Odisha,OR,Ganjam,Berhampur Handloom Cluster,Textile,700,Functional
+Odisha,OR,Ganjam,Humma Dry Fish Cluster,Agro,728,Functional
+Odisha,OR,Ganjam,Jagmohan Brass Metal Cluster,Handicraft,314,Functional
+Odisha,OR,Ganjam,Kukudakhandi Corn Cluster,Agro,1200,Under Implementation
+Odisha,OR,Ganjam,Sonbhadra Rugs Cluster,Textile,550,Functional
+Odisha,OR,Jajapur,Traditional Dress Cluster,Textile,250,Functional
+Odisha,OR,Kalahandi,Bhawanipatna Bamboo Cluster,Bamboo,500,Functional
+Odisha,OR,Kalahandi,Khairapadar Corn Cluster,Handicraft,547,Functional
+Odisha,OR,Kandhamal,Gumamaha Raikia Haldi Cluster,Agro,505,Under Implementation
+Odisha,OR,Kandhamal,Phiringia Turmeric Cluster,Agro,601,Under Implementation
+Odisha,OR,Kendrapara,Rajkanika Coir Cluster,Coir,401,Under Implementation
+Odisha,OR,Kendujhar,Paper Mache Cluster,Handicraft,580,Functional
+Odisha,OR,Kendujhar,Tamarind And Mahua Cluster,Agro,1031,Under Implementation
+Odisha,OR,Khordha,Aabahana Cluster,Agro,188,Functional
+Odisha,OR,Khordha,Bangurigaon Dal Products Cluster,Agro,1005,Under Implementation
+Odisha,OR,Khordha,Bolagarh Indigenous Agarbatti Cluster,Handicraft,1010,Under Implementation
+Odisha,OR,Khordha,Hadapada Stone Carving Cluster,Handicraft,250,Functional
+Odisha,OR,Khordha,Jaydev Banana Fiber Extraction Cluster,Agro,350,Functional
+Odisha,OR,Koraput,Deomali Millet Cluster,Agro,1116,Under Implementation
+Odisha,OR,Koraput,Koraput Turmeric Product Cluster,Agro,800,Under Implementation
+Odisha,OR,Mayurbhanj,Baripada Bamboo Cluster,Bamboo,687,Functional
+Odisha,OR,Mayurbhanj,Betonoti Ntfp Cluster,Handicraft,550,Functional
+Odisha,OR,Mayurbhanj,Binjhua Tussar Handloom Cluster,Textile,1233,Functional
+Odisha,OR,Mayurbhanj,Kaptipada Bee Keeping,Honey,440,Under Implementation
+Odisha,OR,Mayurbhanj,Milk & Milk Products Processing Cluster,Agro,750,Functional
+Odisha,OR,Mayurbhanj,Mohanpur Millet Magic Cluster,Agro,980,Functional
+Odisha,OR,Mayurbhanj,Udala Palmaroja Cluster,Agro,1200,Functional
+Odisha,OR,Mayurbhanj,Udala Sal Leaf & Honey Cluster,Handicraft,250,Functional
+Odisha,OR,Mayurbhanj,Udala Weaving Cluster,Textile,250,Functional
+Odisha,OR,Nayagarh,Bee Wax & Honey Processing Cluster,Honey,550,Functional
+Odisha,OR,Nayagarh,Kantilo Bell Metal And Wood Cluster,Handicraft,987,Under Implementation
+Odisha,OR,Nayagarh,Nayagarh Bamboo Cluster,Bamboo,500,Under Implementation
+Odisha,OR,Nuapada,"Nuapada Nutri Rice Cluster, Nuapada, Odisha",Agro,1042,Under Implementation
+Odisha,OR,Nuapada,Sinapali Handloom Cluster,Textile,550,Functional
+Odisha,OR,Puri,Brahmagiri Aquaculture Cluster,Agro,550,Under Implementation
+Odisha,OR,Puri,Dhanakera Applique Cluster,Textile,500,Functional
+Odisha,OR,Puri,Konark Coir Cluster,Coir,1044,Functional
+Odisha,OR,Puri,Radharani Coir Cluster,Coir,500,Functional
+Odisha,OR,Puri,Raghunath Coir Cluster,Coir,1187,Functional
+Odisha,OR,Puri,Stone Carving Craft Cluster,Handicraft,311,Functional
+Odisha,OR,Puri,Urnati Jute Cluster,Handicraft,300,Functional
+Odisha,OR,Rayagada,Gudari Feed Cluster,Agro,976,Functional
+Odisha,OR,Sambalpur,Kuchinda Apparel Cluster,Textile,501,Under Implementation
+Odisha,OR,Subarnapur,Sagarpalli Cluster,Textile,705,Under Implementation
+Odisha,OR,Sundargarh,Bamunda Mahua Cluster,Agro,626,Under Implementation
+Punjab,PB,Bathinda,The Bhatinda Honey Bee Cluster,Honey,1090,Functional
+Punjab,PB,Hoshiarpur,Hoshiarpur Wood And Lacquer Cluster,Handicraft,618,Functional
+Rajasthan,RJ,Ajmer,Kishangarh Marble And Granite Cluster,Handicraft,281,Under Implementation
+Rajasthan,RJ,Ajmer,Millet Processing And Value Addition Cluster,Agro,800,Functional
+Rajasthan,RJ,Alwar,Tijara Fruit And Vegetable Cluster,Agro,640,Functional
+Rajasthan,RJ,Banswara,Bamboo Based Cluster,Bamboo,331,Under Implementation
+Rajasthan,RJ,Banswara,Pulse Processing Cluster,Agro,685,Functional
+Rajasthan,RJ,Baran,Leather Craft Cluster,Handicraft,337,Functional
+Rajasthan,RJ,Barmer,Barmer Handicraft Cluster,Handicraft,890,Functional
+Rajasthan,RJ,Barmer,Baytu Stone Carving Cluster,Handicraft,290,Under Implementation
+Rajasthan,RJ,Bharatpur,Bharatpur Bee Keeping Cluster,Honey,670,Functional
+Rajasthan,RJ,Bikaner,Urmul Natural Dyeing Cluster,Textile,650,Functional
+Rajasthan,RJ,Churu,"Bandhni & Bandhaej Tie & Dye Cluster, Churu, Rajasthan",Textile,360,Functional
+Rajasthan,RJ,Dausa,Sikandra Stone Carving Cluster,Handicraft,200,Functional
+Rajasthan,RJ,Ganganagar,Mighty Agro Cluster On Edible Oil,Agro,265,Under Implementation
+Rajasthan,RJ,Ganganagar,Traditional Indian Fabric Based Toys Cluster,Handicraft,819,Under Implementation
+Rajasthan,RJ,Hanumangarh,Anmol Beekeeping Cluster,Agro,250,Under Implementation
+Rajasthan,RJ,Jaipur,Sanchor Leather Cluster,Handicraft,200,Functional
+Rajasthan,RJ,Jaisalmer,Hand Embroidery And Craft Cluster,Textile,726,Functional
+Rajasthan,RJ,Jhalawar,Garlic Processing And Value Addition Cluster,Agro,710,Functional
+Rajasthan,RJ,Jhunjhunun,Kolsiya Tie & Dye Cluster,Textile,349,Functional
+Rajasthan,RJ,Jodhpur,Hand Embroidery And Applique Cluster,Textile,937,Functional
+Rajasthan,RJ,Jodhpur,Metal Craft Cluste,Handicraft,657,Functional
+Rajasthan,RJ,Jodhpur,Wood Craft Cluster,Handicraft,889,Functional
+Rajasthan,RJ,Karauli,Stone Carving Cluster,Handicraft,825,Functional
+Rajasthan,RJ,Kota,Beekeeping Cluster Kota,Honey,701,Under Implementation
+Rajasthan,RJ,Nagaur,Guar Gum And Isabgol Processing Cluster,Agro,744,Functional
+Rajasthan,RJ,Pali,Seed Spice Processing And Value Addition Cluster,Agro,965,Under Implementation
+Rajasthan,RJ,Rajsamand,Haldighati Flower Processing Cluster,Agro,403,Functional
+Rajasthan,RJ,Rajsamand,"Piplantri Beekeeping Cluster, Rajsamand, Rajasthan",Agro,300,Under Implementation
+Rajasthan,RJ,Sawai Madhopur,Baroli Beekeeping Cluster,Agro,345,Under Implementation
+Rajasthan,RJ,Sawai Madhopur,Ranthambhore Katha Work Cluster,Handicraft,440,Functional
+Rajasthan,RJ,Sikar,Leather Craft Cluster Sikar,Handicraft,325,Functional
+Rajasthan,RJ,Tonk,Namda Wool Art & Handicraft Cluster Tonk,Handicraft,756,Under Implementation
+Rajasthan,RJ,Udaipur,Deep Hast Ship Wooden Toys Cluster,Handicraft,250,Functional
+Rajasthan,RJ,Udaipur,Wood Carving Cluster,Handicraft,258,Functional
+Sikkim,SK,South District,Norbuchoeling Shiitake Mushroom & Other Food Processing Cluster,Agro,250,Functional
+Sikkim,SK,South District,Sumbuk Shitake Mushroom & Other Food Processing Cluster,Agro,250,Functional
+Sikkim,SK,West District,Moonew Tareybhir Enriched Composting/ Vermicomposting Cluster,Agro,200,Functional
+Sikkim,SK,West District,West Sikkim Shiitake Mushroom & Other Food Processing Cluster,Agro,250,Functional
+Tamil Nadu,TN,Coimbatore,Pollachi Coir Cluster,Coir,3350,Functional
+Tamil Nadu,TN,Dharmapuri,Dharmapuri Coir Cluster,Coir,750,Functional
+Tamil Nadu,TN,Dindigul,Dindigul Coir Cluster,Coir,1330,Functional
+Tamil Nadu,TN,Erode,Kongu Coir Cluster,Coir,908,Under Implementation
+Tamil Nadu,TN,Kanniyakumari,Ethamozy Coir Cluster,Coir,1960,Functional
+Tamil Nadu,TN,Krishnagiri,Krishnagiri Coir Cluster,Coir,695,Functional
+Tamil Nadu,TN,Krishnagiri,The Palmgur Cluster,Agro,300,Functional
+Tamil Nadu,TN,Madurai,Madurai Coir Cluster,Coir,2450,Functional
+Tamil Nadu,TN,Ranipet,Turmeric Cluster,Agro,310,Functional
+Tamil Nadu,TN,Ranipet,Velampudur Jaggery And Value Added Products Cluster,Agro,311,Under Implementation
+Tamil Nadu,TN,Salem,Mecheri Handloom Cluster,Textile,493,Functional
+Tamil Nadu,TN,Salem,Omalur Coir Cluster,Coir,960,Under Implementation
+Tamil Nadu,TN,Salem,Salem Coir Cluster,Coir,1430,Functional
+Tamil Nadu,TN,Salem,Salem Steel And Brass Cluster,Handicraft,345,Functional
+Tamil Nadu,TN,Thanjavur,Kumbkonam Steel & Wooden Furniture Cluster,Handicraft,270,Functional
+Tamil Nadu,TN,Thanjavur,"Thanjavur Dolls And Multi Products Cluster, Thanjavur District, Tamil Nadu",Handicraft,218,Under Implementation
+Tamil Nadu,TN,Thiruvarur,Mannargudi Coir Cluster,Coir,810,Functional
+Tamil Nadu,TN,Thoothukkudi,Mudalur Beekeeping Cluster,Honey,400,Under Implementation
+Tamil Nadu,TN,Tiruchirappalli,Trichy Garments Cluster,Textile,327,Under Implementation
+Tamil Nadu,TN,Tirunelveli,Tirunelveli Coir Cluster,Coir,1330,Functional
+Tamil Nadu,TN,Tiruppur,Kangayam Coir Cluster,Coir,650,Functional
+Tamil Nadu,TN,Tiruppur,Kangayam Khadi Cluster,Textile,650,Functional
+Tamil Nadu,TN,Tiruppur,Palladam Coir Cluster,Coir,885,Functional
+Tamil Nadu,TN,Tiruvannamalai,Mukkurumbai Rice And Millets Value Added Products Cluster,Agro,370,Functional
+Tamil Nadu,TN,Vellore,Pakkam Coir Cluster,Coir,866,Functional
+Tamil Nadu,TN,Vellore,Palm Leaves Toys And Leather Products Cluster,Handicraft,460,Under Implementation
+Tamil Nadu,TN,Viluppuram,Cuddalore Sarvodaya Sangh Pottery Cluster,Textile,145,Under Implementation
+Tamil Nadu,TN,Viluppuram,Villupuram Natural Indigo Cluster,Agro,395,Under Implementation
+Telangana,TG,Bhadradri,Chandrugonda Bamboo Cluster,Bamboo,1006,Functional
+Telangana,TG,Hydrabad,Karimnagar Silver Filigree Cluster,Handicraft,520,Functional
+Telangana,TG,Hydrabad,Lac Bangles Cluster,Handicraft,726,Functional
+Telangana,TG,Hydrabad,Zardozi Craft Cluster Hyderabad,Textile,624,Functional
+Telangana,TG,Jogulamba,Gundimala Maize And Vermi Composting Cluster,Agro,565,Functional
+Telangana,TG,Mahabubnagar,Ieeza Gadwal Cluster,Textile,600,Functional
+Telangana,TG,Mahabubnagar,Mothkur Ikat Handloom Cluster,Textile,400,Functional
+Telangana,TG,Medchal,Poodur Vegetable And Fruit Processing Cluster,Agro,1629,Under Implementation
+Telangana,TG,Nizamabad,Banjara Embroidery Cluster,Textile,635,Functional
+Telangana,TG,Nizamabad,Nizamabad Turmeric Cluster,Agro,503,Under Implementation
+Telangana,TG,Nizamabad,Pottery Cluster,Handicraft,163,Functional
+Telangana,TG,Nizamabad,Tribal Jewelry Cluster,Handicraft,160,Functional
+Telangana,TG,Vikarabad,Zardozi Craft Cluster Vikerabad,Textile,650,Functional
+Telangana,TG,Wanaparthy,Amarchinta Handloom Cluster,Textile,350,Functional
+Telangana,TG,Wanaparthy,"Wanaparthy Zari Zardozi Cluster, Telangana",Textile,328,Under Implementation
+Telangana,TG,Warangal (R),Pembarthi Metalware Cluster,Handicraft,200,Functional
+Tripura,TR,Sipahijula,Charilam Bamboo Handicraft Cluster,Bamboo,250,Functional
+Tripura,TR,West Tripura,"Nand Nagar Terracotta Pottery Cluster, Nandan Nagar, Agartala, West Tripura",Agro,301,Under Implementation
+Tripura,TR,West Tripura,West Tripura Bamboo Mat Cluster,Bamboo,500,Functional
+Uttar Pradesh,UP,Allahabad,Allahabad Lac Products Cluster,Handicraft,512,Under Implementation
+Uttar Pradesh,UP,Allahabad,Hand Knotted Cluster,Textile,539,Functional
+Uttar Pradesh,UP,Allahabad,Holagarh Embroidery Craft Cluster,Textile,369,Functional
+Uttar Pradesh,UP,Allahabad,Sadar Embroidery And Hand Made Textiles Cluster,Textile,459,Under Implementation
+Uttar Pradesh,UP,Ambedkar Nagar,"Zari Zardozi, Stitching & Embroidery Cluster",Textile,400,Functional
+Uttar Pradesh,UP,Amethi,Baraulia Medicinal Plant Cluster,Agro,500,Functional
+Uttar Pradesh,UP,Amethi,Leather Craft Cluster Baran,Handicraft,800,Functional
+Uttar Pradesh,UP,Azamgarh,Mini Pottery Cluster,Handicraft,300,Functional
+Uttar Pradesh,UP,Azamgarh,Zari Zardozi Cluster,Textile,369,Functional
+Uttar Pradesh,UP,Bahraich,Banana Fibre And Value Added Product Cluster,Handicraft,512,Under Implementation
+Uttar Pradesh,UP,Bahraich,Curcumin Extraction And Value Addition Cluster,Handicraft,657,Functional
+Uttar Pradesh,UP,Bara Banki,Barabanki Handloom Cluster,Textile,515,Under Implementation
+Uttar Pradesh,UP,Bara Banki,Bee Keeping And Honey Processing Cluster,Honey,740,Functional
+Uttar Pradesh,UP,Bara Banki,Handicraft And Zari Cluster,Textile,706,Under Implementation
+Uttar Pradesh,UP,Bara Banki,Tie And Die Handloom Cluster,Textile,799,Functional
+Uttar Pradesh,UP,Bareilly,Zari Zardozi And Embroidery Cluster,Handicraft,817,Functional
+Uttar Pradesh,UP,Bulandshahr,Vihan Sarvahara Sfurti Cluster (Bulandshahr),Textile,783,Under Implementation
+Uttar Pradesh,UP,Chitrakoot,Mau Munj Cluster,,500,Under Implementation
+Uttar Pradesh,UP,Chitrakoot,Wooden Toys And Carving Cluster,Handicraft,750,Functional
+Uttar Pradesh,UP,Deoria,Deoria Crochet Cluster,Textile,300,Functional
+Uttar Pradesh,UP,Farrukhabad,Farukkabad Potato Processing Cluster,Agro,500,Functional
+Uttar Pradesh,UP,Farrukhabad,Hand Block Print Cluster,Handicraft,837,Functional
+Uttar Pradesh,UP,Fatehpur,Handicraft And Jute Cluster,Handicraft,750,Functional
+Uttar Pradesh,UP,Firozabad,Hans Food Processing Cluster,Agro,700,Under Implementation
+Uttar Pradesh,UP,Firozabad,Tundla Leather Cluster,Textile,517,Under Implementation
+Uttar Pradesh,UP,Ghaziabad,Bamheta Readymade Garments Cluster,Textile,515,Functional
+Uttar Pradesh,UP,Ghaziabad,Ghaziabad Handloom Cluster,Textile,973,Under Implementation
+Uttar Pradesh,UP,Gonda,Gonda Embroidery And Grament Cluster,Textile,510,Functional
+Uttar Pradesh,UP,Hapur,Pottery And Terracotta Cluster Hapur,Handicraft,269,Functional
+Uttar Pradesh,UP,Hardoi,Chickan Embroidery And Stitching,Textile,625,Functional
+Uttar Pradesh,UP,Kanpur Nagar,Zari Embroidery And Leather Craft,Handicraft,704,Functional
+Uttar Pradesh,UP,Kheri,Embroidery And Garment Cluster,Textile,949,Functional
+Uttar Pradesh,UP,Kushinagar,Moonj Craft Cluster,Handicraft,500,Under Implementation
+Uttar Pradesh,UP,Lalitpur,Metal And Brassware Cluster,Handicraft,515,Functional
+Uttar Pradesh,UP,Lucknow,Chikan Embroidery And Zari Cluster,Textile,514,Functional
+Uttar Pradesh,UP,Lucknow,Chikankari Embroidery & Stitching Cluster,Textile,612,Functional
+Uttar Pradesh,UP,Lucknow,Lucknow Jute Products Cluster,Handicraft,740,Functional
+Uttar Pradesh,UP,Lucknow,Lucknow Soft Toys Cluster,Handicraft,250,Functional
+Uttar Pradesh,UP,Lucknow,Zari Zardoshi And Chikankari Cluster,Handicraft,250,Under Implementation
+Uttar Pradesh,UP,Mathura,Traditional Poshak Production Cluster,Textile,807,Functional
+Uttar Pradesh,UP,Mau,Embroidery & Zari Zardozi Cluster,Textile,363,Under Implementation
+Uttar Pradesh,UP,Mau,Mau Pottery Village Industry Mini Cluster,Handicraft,444,Functional
+Uttar Pradesh,UP,Mirzapur,Pottery And Terracotta Cluster Mirzapur,Handicraft,207,Functional
+Uttar Pradesh,UP,Muzaffarnagar,Rope Weaving Cluster,Textile,311,Functional
+Uttar Pradesh,UP,Pratapgarh,Amla Amrit Fruit Processing Cluster,Agro,730,Functional
+Uttar Pradesh,UP,Rae Bareli,Wooden Craft And Decorative Goods Cluster,Handicraft,659,Functional
+Uttar Pradesh,UP,Rampur,Rampur Multi Product Cluster,Textile,355,Functional
+Uttar Pradesh,UP,Saharanpur,Gangoh Bee Keeping Cluster,Agro,307,Functional
+Uttar Pradesh,UP,Sant Ravidas Nagar (Bhadohi),Stitching And Embroidery Cluster,Textile,482,Functional
+Uttar Pradesh,UP,Shrawasti,Bee Keeping And Medicinal Herbal Processing And Value Addition Cluster,Honey,646,Functional
+Uttar Pradesh,UP,Siddharthnagar,"Processing And Value Addition Of Kala Namak, (Buddha) Rice Cluste",Agro,821,Under Implementation
+Uttar Pradesh,UP,Sitapur,Carpet And Durrie Making Cluster,Textile,747,Functional
+Uttar Pradesh,UP,Sitapur,Handmade Durrie Cluster,Handicraft,468,Under Implementation
+Uttar Pradesh,UP,Sonbhadra,Sonbhadra Agro Processing Cluster,Agro,800,Under Implementation
+Uttar Pradesh,UP,Sultanpur,Moonj Handicrafts Cluster,Handicraft,525,Functional
+Uttar Pradesh,UP,Unnao,Chikankari Embroidery & Stitching Cluster,Textile,506,Functional
+Uttar Pradesh,UP,Varanasi,Kashi Pottery Cluster,Handicraft,341,Functional
+Uttar Pradesh,UP,Varanasi,Mirzapur Carpet Weaving Cluster,Textile,300,Functional
+Uttarakhand,UT,Chamoli,Value Addition Of Medicinal And Aromatic Plants Cluster,Agro,303,Functional
+Uttarakhand,UT,Hardwar,Haridwar Milk Products Processing Cluster,Agro,800,Functional
+Uttarakhand,UT,Hardwar,Roorkee Nautical Artifacts Cluster,Handicraft,500,Functional
+Uttarakhand,UT,Nainital,Kumaun Beepkeeing Cluster,Agro,504,Under Implementation
+Uttarakhand,UT,Pithoragarh,Dewalthal Cluster,Handicraft,500,Functional
+West Bengal,WB,Alipurduar,Alipurduar Honey & Areca Leaf Cluster,Agro,550,Under Implementation
+West Bengal,WB,Bankura,Central Bankura Integrated Pamgur Cluster,Agro,350,Under Implementation
+West Bengal,WB,Bankura,Ranibandh Jangal Mahal Sabai Life Cluster,Handicraft,300,Under Implementation
+West Bengal,WB,Barddhaman,Dokra Craft Cluster,Handicraft,500,Functional
+West Bengal,WB,Barddhaman,Purba Bardhman Coir Cluster,Coir,600,Functional
+West Bengal,WB,Birbhum,Ahmadpur Readymade Garment Cluster,Textile,352,Under Implementation
+West Bengal,WB,Birbhum,Fashion Accessories Cluster,Textile,500,Functional
+West Bengal,WB,Birbhum,Labpur Banana Fibre Cluster,Handicraft,636,Functional
+West Bengal,WB,Birbhum,Nawpara Bamboo Handicrafts Cluster,Handicraft,360,Functional
+West Bengal,WB,Birbhum,Sriniketan Kantha Stitch Cluster,Textile,345,Under Implementation
+West Bengal,WB,Jhargram,Jungal Mahal Tasar Cluster,Textile,997,Functional
+West Bengal,WB,Maldah,Maheshpur Handloom & Handicraft Cluster,Textile,505,Functional
+West Bengal,WB,Maldah,Majlishbag Bamboo Handicrafts Cluster,Handicraft,307,Functional
+West Bengal,WB,Murshidabad,Bijoypur Silk Khadi Cluster,Textile,324,Functional
+West Bengal,WB,Murshidabad,Chak Islampur Muslin Khadi Cluster,Textile,750,Functional
+West Bengal,WB,Murshidabad,Kantha Embroidery And Stitching Cluster,Textile,850,Functional
+West Bengal,WB,Nadia,Chitrashali Khadi Cluster,Textile,251,Functional
+West Bengal,WB,Paschim Medinipur,Csws Mat Craft Cluster,Handicraft,500,Functional
+West Bengal,WB,Puruliya,Prantik Handloom & Handicraft Cluster,Textile,378,Functional
+West Bengal,WB,South Twenty Four Parganas,Diamond Palmgur And Allied Products Cluster,Agro,514,Under Implementation
+West Bengal,WB,South Twenty Four Parganas,Embroidery & Kantha Stitching,Textile,690,Functional
