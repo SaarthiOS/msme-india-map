@@ -14,10 +14,14 @@ services:
       - /tmp:size=16m
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 128m
-    cpus: 0.5
+    mem_limit: 256m
+    cpus: 1.0
     pids_limit: 64
     networks: [edge_net]
+    # Access logs go to Docker's log: capped at 3 files of 10 MB, so a flood of requests can't fill the disk.
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "--header", "User-Agent: healthcheck", "http://127.0.0.1:8080/index.html"]
       interval: 30s

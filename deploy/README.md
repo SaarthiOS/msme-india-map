@@ -11,15 +11,21 @@ container behind an edge [Caddy](https://caddyserver.com/) that terminates TLS a
 - runs as a non-root user, read-only filesystem, all Linux capabilities dropped, `no-new-privileges`, memory, CPU
   and process limits (`deploy/compose.gcp.yaml`);
 - answers only `GET` and `HEAD`; dotfiles, server scripts, backups and admin-panel paths are 404;
-- per-visitor rate limit (20 requests/s, burst 200; a first visit is about 70 requests) and at most 40 open
-  connections per visitor, both answered with 429 past the limit; the visitor address comes from the edge proxy's
+- per-visitor rate limit (60 requests/s, burst 600; a first visit is about 70 requests) and at most 200 open
+  connections per visitor, both answered with 429 past the limit. The limits are high enough for mobile carriers,
+  which put many phones behind one shared address. The visitor address comes from the edge proxy's
   `X-Forwarded-For`;
 - vulnerability scanners and requests without a user agent are refused (403);
 - slow-client timeouts and small header and body limits;
 - the crawlable pages (`python -m pipeline seo`) are folders with an `index.html` (`/states/gujarat/`); a folder asked
   for without its slash gets a relative redirect (`Location: gujarat/`), so it stays under `/msme-india-map/` behind
   the edge proxy. `sitemap.xml` is `text/xml`, the CSVs in `/downloads/` are `text/csv; charset=utf-8` with
-  `Content-Disposition: attachment`; all revalidate on every visit (`no-cache` with ETag), like the app;
+  `Content-Disposition: attachment` and revalidate on every visit (`no-cache` with ETag). The app, its data and the
+  pages are kept 5 minutes by the browser (`max-age=300`), then revalidated, so a deploy reaches everyone within
+  5 minutes;
+- text files over 1 KB are gzipped (`-9`) when the image is built and sent as is (`gzip_static`): no compression work
+  per request, and smaller than compressing on the fly;
+- access logs capped at 3 files of 10 MB;
 - security headers (`deploy/security-headers.conf`): a strict Content Security Policy (scripts, data and styles
   from the site itself only), Permissions-Policy, Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy, nosniff,
   Referrer-Policy; HSTS comes from the edge;
