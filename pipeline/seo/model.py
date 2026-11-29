@@ -106,8 +106,8 @@ class Data:
     # --- national figures -------------------------------------------------------------------------------------------
     @cached_property
     def n_cities(self) -> int:
-        """District cities with statistics (the map's 717; two more, under Pakistan's and China's administration,
-        are drawn without data)."""
+        """District cities with statistics: the map's 717 (Muzaffarabad and Mirpur, districts of Jammu and Kashmir
+        on the official map, have no figures in these sources, so they are not counted)."""
         return sum(1 for c in self.cities if c.get("population") is not None)
 
     @cached_property
