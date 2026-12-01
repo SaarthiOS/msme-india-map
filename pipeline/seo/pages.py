@@ -5,13 +5,15 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import re
+from collections import Counter
 
 from . import html as H
 from .fmt import (clip, day, esc, fy, group, join_list, nobreak, ordinal, pct, possessive, ratio, rupees, short,
-                  words)
-from .model import (DISTRICT_MIN_EXTRAS, DISTRICT_PAGE_CAP, FY_BASE, FY_LAST, MOMENTUM_MIN_BASE, RANK_MIN_BASE,
-                    STAT_SOURCES, Data, District, State)
+                  word_count, words)
+from .model import (DISTRICT_MIN_EXTRAS, DISTRICT_PAGE_CAP, FY_BASE, FY_LAST, MOMENTUM_MIN_BASE, NORTHEAST,
+                    RANK_MIN_BASE, STAT_SOURCES, Data, District, State)
 
 TITLE_MAX = 60
 DESC_MIN, DESC_MAX = 120, 160
@@ -89,6 +91,356 @@ def page_link(d: District, root: str) -> str:
 
 def state_link(s: State, root: str) -> str:
     return f'<a href="{root}{s.path}">{esc(s.name)}</a>'
+
+
+# --- answer-first blocks ---------------------------------------------------------------------------------------------
+# Short, direct answers to the questions people ask of these figures: the question as a heading, then the leading items
+# with their figures, the source and its years, then links to the full table. Each also goes in the page's FAQPage.
+ANSWER_MIN_WORDS, ANSWER_MAX_WORDS = 40, 80
+
+
+def full(qa: tuple[str, str, str] | None) -> tuple[str, str, str] | None:
+    """An answer long enough to be worth its block; a thinner one is left to the page's other sections."""
+    return qa if qa and word_count(qa[1]) >= ANSWER_MIN_WORDS else None
+
+
+def fill(required: list[str], optional: list[str], limit: int = ANSWER_MAX_WORDS) -> str:
+    """The required sentences, then each optional one, in order, that keeps the answer within `limit` words."""
+    text = " ".join(required)
+    for s in optional:
+        if s and word_count(f"{text} {s}") <= limit:
+            text = f"{text} {s}"
+    return text
+
+
+def top_groups(counts: Counter, n: int = 2) -> list[tuple[int, list[str]]]:
+    """The `n` highest counts, each with every name that has it: [(9, ["Mayurbhanj, Odisha"]), (7, [...])]."""
+    by: dict[int, list[str]] = {}
+    for name, k in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        by.setdefault(k, []).append(name)
+    return list(by.items())[:n]
+
+
+NIC5_NAME_CUT = 160  # nic5_names longer than this are cut off in the register
+SPECIALISED_LQ = 1.5  # a share this many times India's is "high" in the map's city panel (web/js/ui/infoPanel.js)
+
+
+def times_share(lq: float) -> str:
+    """A location quotient as the map's city panel shows it (JS toFixed(1) rounds half up): "19.3× India’s share"."""
+    return f"{math.floor(lq * 10 + 0.5) / 10:.1f}× India’s share"
+
+
+def nic5_label(data: Data, code: str | None) -> str | None:
+    """An NIC 5-digit activity as prose ("textile garments and clothing accessories"); None for an "n.e.c." catch-all,
+    which says nothing about what a district makes."""
+    name = (data.nation.get("nic5_names") or {}).get(code or "") or ""
+    if not name or "n.e.c" in name:
+        return None
+    if len(name) >= NIC5_NAME_CUT:  # the register cuts long descriptions off mid-word: keep the part before the detail
+        detail = re.search(r" \(| \[| including | su\w{1,2}s? as |[;:]", name)  # "such as", also misspelt
+        name = name[: detail.start()] if detail else name[: name.rfind(", ")]
+    name = re.sub(r"'([^']+)'", r"‘\1’", name.replace("*", "").strip().rstrip(".,"))  # 'gur' → ‘gur’
+    name = re.sub(r"^Weaving, manufactur(e|ing) of ", "weaving of ", name)
+    name = re.sub(r"^Manufacture of (all types of )?", "", name)
+    return name[:1].lower() + name[1:] if name[1:2].islower() else name
+
+
+def makers_answer(data: Data, d: District, root: str) -> tuple[str, str, str] | None:
+    """District page: what its manufacturing MSMEs make, from the Udyam register's main activities."""
+    mk = d.c.get("makers") or {}
+    units = mk.get("units")
+    fams = [(data.fam(f[0]).lower(), f[1]) for f in mk.get("families") or [] if f[0] != "other" and f[1]]
+    if not units or not fams:
+        return None
+    src = f"Udyam register, data.gov.in, as fetched on {day(data.retrieved('udyam_register'))}"
+
+    def mix(k):
+        return join_list([f"{pct(v / units, 0)} in {name} ({group(v)})" for name, v in fams[:k]])
+
+    largest = (mk.get("largest_nic5") or [[None, 0]])[0]
+    big = nic5_label(data, largest[0])
+    spec = next(((c, lq) for c, _, lq in mk.get("top_nic5") or [] if lq >= SPECIALISED_LQ and nic5_label(data, c)),
+                None)
+    odop = [p["product"] for p in d.odop]
+    opt = []
+    if big and spec and spec[0] == largest[0]:
+        opt.append(f"Its largest single activity, {big} ({group(largest[1])} MSMEs), is also the one it is most "
+                   f"specialised in compared with India ({times_share(spec[1])}).")
+        spec = None
+    elif big:
+        opt.append(f"The largest single activity is {big} ({group(largest[1])} MSMEs).")
+    if odop:
+        opt.append(f"Its One District One Product (DPIIT) is {odop[0]}"
+                   + (f", with {join_list(odop[1:3])}" if len(odop) > 1 else "") + ".")
+    if spec:
+        opt.append(f"Compared with India, it is most specialised in {nic5_label(data, spec[0])} "
+                   f"({times_share(spec[1])}).")
+    # The industry mix (three families, or two if that leaves room for more of the rest), then the rest in order,
+    # always ending with the source.
+    room = ANSWER_MAX_WORDS - word_count(f"Source: {src}.")
+    tries = [fill([f"{d.place} has {group(units)} manufacturing MSMEs on the Udyam register: {mix(k)}."], opt, room)
+             for k in (3, 2)]
+    text = max(tries, key=lambda t: sum(o in t for o in opt))
+    return (f"What do the small manufacturers in {d.place} mostly make?", f"{text} Source: {src}.",
+            f'<a href="#makes">What {esc(possessive(d.place))} MSMEs make, in full</a> · '
+            f'<a href="{root}#lens=mfg_leading">Leading industry by district on the map</a>')
+
+
+def cluster_answer(data: Data, d: District, root: str) -> tuple[str, str, str] | None:
+    """District page: MSE-CDP centres, SFURTI clusters and GI products in the district and the districts around it."""
+    def name_of(cid):
+        x = data.district_by_id.get(cid)
+        return x.place if x else data.city_by_id[cid]["name"]
+
+    def nm(s):  # a few names in the scheme lists end in a stray "·"
+        return s.strip().rstrip("·").strip()
+
+    def listed(xs, key, noun, cap=2):
+        names = [nm(x[key]) for x in xs[:cap]] + ([f"{len(xs) - cap} more"] if len(xs) > cap else [])
+        return f"{'one' if len(xs) == 1 else group(len(xs))} {noun}{'' if len(xs) == 1 else 's'} ({'; '.join(names)})"
+
+    def gi_bit(gis):
+        if len(gis) <= 2:
+            return f"{join_list([g['name'] for g in gis])} (GI)"
+        return f"{group(len(gis))} GI-tagged products"
+
+    c = d.c
+    cf, sf, gi = c.get("cfc_list") or [], c.get("cluster_list") or [], c.get("gi_list") or []
+    around = []
+    for cid in data.neighbours.get(d.id, []):
+        o = data.city_by_id[cid]
+        ocf, osf, ogi = o.get("cfc_list") or [], o.get("cluster_list") or [], o.get("gi_list") or []
+        if ocf or osf or ogi:
+            around.append((-(len(ocf) + len(osf)), -len(ogi), name_of(cid), cid, ocf, osf, ogi))
+    around.sort()
+    if not (cf or sf or gi or around):
+        return None
+    have = []
+    if cf:
+        have.append(listed(cf, "cluster", "MSE-CDP common facility centre"))
+    if sf:
+        have.append(listed(sf, "name", "SFURTI artisan cluster"))
+    if have:
+        s1 = f"In {d.label} the Ministry of MSME lists {join_list(have)}"
+    else:
+        s1 = f"The Ministry of MSME lists no MSE-CDP common facility centre or SFURTI artisan cluster in {d.label}"
+    if gi:
+        s1 += (f"; its GI-tagged product{'s are' if len(gi) > 1 else ' is'} {join_list([g['name'] for g in gi])}"
+               if len(gi) <= 2 else f"; {group(len(gi))} GI-tagged products come from the district")
+    s1 += "."
+    cf_when = data.sources["mse_cdp"]["vintage"].split("updated ")[-1]
+    gi_when = data.sources["gi_registry"]["vintage"].split("as on ")[-1]
+    src = (f"Sources: MSE-CDP lists ({cf_when}), SFURTI dashboard ({day(data.retrieved('sfurti'))}), "
+           f"GI Registry ({gi_when}).")
+    clauses = []
+    for _, _, place, _, ocf, osf, ogi in around:
+        # One cluster or centre by name, then counts, so that more neighbours fit.
+        named = [f"{nm(x['cluster'])} (MSE-CDP)" for x in ocf[:1]] or [f"{nm(x['name'])} (SFURTI)" for x in osf[:1]]
+        more = len(ocf) + len(osf) - len(named)
+        bits = named + ([f"{more} more cluster{'s' if more > 1 else ''}"] if more else [])
+        if ogi:
+            bits.append(gi_bit(ogi) if not named or len(ogi) == 1 else plural(len(ogi), "GI product"))
+        clauses.append(f"{place} has {join_list(bits)}")
+    budget = ANSWER_MAX_WORDS - word_count(f"{s1} {src}")
+    used = []
+    for cl in clauses:
+        if word_count("Around it: " + "; ".join(used + [cl]) + ".") <= budget:
+            used.append(cl)
+    s2 = f"Around it: {'; '.join(used)}." if used else ""
+    links = [f'<a href="#makes">Clusters and GI products in {esc(d.place)}</a>']
+    if around:  # every neighbour with a listing, also those the answer had no room for
+        links.append("around it: " + ", ".join(page_link(data.district_by_id[x[3]], root) if x[3] in data.district_by_id
+                                                else esc(x[2]) for x in around))
+    links.append(f'<a href="{root}rankings/mse-cdp-centres-by-state/">MSE-CDP centres</a> and '
+                 f'<a href="{root}rankings/sfurti-clusters-by-state/">SFURTI clusters</a> by state')
+    return (f"Which industrial clusters for small businesses are there around {d.place}?",
+            " ".join(x for x in (s1, s2, src) if x), " · ".join(links))
+
+
+def gi_answer(data: Data, st: State, root: str) -> tuple[str, str, str] | None:
+    """State page: its GI-tagged products and the districts they are placed in (by the place in their name)."""
+    gis = st.gi_names
+    if not gis:
+        return None
+    n = len(gis)
+    counts = [len(x.gi_names) for x in data.state_pages]
+    most = n == max(counts) and counts.count(n) == 1
+    gi_src = data.sources["gi_registry"]["vintage"]
+    head = (f"{st.name} has {plural(n, 'GI-tagged craft, textile, food or manufactured product')}"
+            f"{', the most of any state' if most else ''} (GI Registry, {gi_src[:1].lower() + gi_src[1:]})")
+    q = f"What are the GI-tagged products of {st.name}, and which districts do they come from?"
+    placed: dict[str, list[str]] = {}
+    for name, _, _ in gis:
+        cid = data.gi_placed.get((st.abbr, name))
+        if cid:
+            placed.setdefault(cid, []).append(name)
+    links = (f'<a href="#gi-list">All {n}{" with their districts" if placed else ""}</a> · '
+             f'<a href="{root}rankings/gi-products-by-state/">GI-tagged products by state</a>')
+
+    def place(cid):
+        x = data.district_by_id.get(cid)
+        return x.place if x else data.city_by_id[cid]["name"]
+
+    def size(cid):
+        x = data.district_by_id.get(cid)
+        return x.total if x else 0
+
+    def tagged(g):
+        """"Chunar Glaze Pottery (Mirzapur)"; no bracket when the name already says where ("Agra Durrie") or the
+        product is not tied to one district."""
+        cid = data.gi_placed.get((st.abbr, g))
+        if not cid:
+            return g
+        words_in = [w for w in re.split(r"[^A-Za-z]+", place(cid)) if len(w) >= 4]
+        return g if any(w.lower() in g.lower() for w in words_in) else f"{g} ({place(cid)})"
+
+    # Every product with its district, when that fits; else the districts with the most and a sample of the rest.
+    every = f"{head}: {join_list([tagged(g[0]) for g in gis])}."
+    if word_count(every) <= ANSWER_MAX_WORDS:
+        return q, every, links
+    if not placed:
+        return q, (f"{head}, including {join_list([g[0] for g in gis[:4]])}; none of them is linked to a single "
+                   f"district by the place in its name."), links
+    p = sum(len(v) for v in placed.values())
+    order = sorted(placed, key=lambda cid: (-len(placed[cid]), -size(cid), place(cid)))
+    req = [f"{head}.", f"{'All' if p == n else group(p)} {'is' if p == 1 else 'are'} linked to "
+                       f"{plural(len(placed), 'district')} by the place in {'its' if p == 1 else 'their'} name."]
+    opt = []
+    top = order[0]
+    if len(placed[top]) > 1:
+        lead = [cid for cid in order if len(placed[cid]) == len(placed[top])]
+        if len(lead) == 1:
+            opt.append(f"{place(top)} has the most, {len(placed[top])}, including {join_list(placed[top][:2])}.")
+        else:
+            opt.append(f"{join_list([place(c) for c in lead])} have {len(placed[top])} each.")
+        for k in sorted({len(v) for v in placed.values() if 1 < len(v) < len(placed[top])}, reverse=True):
+            ds = [place(c) for c in order if len(placed[c]) == k]
+            opt.append(f"{join_list(ds)} {'has' if len(ds) == 1 else 'have'} {k}{' each' if len(ds) > 1 else ''}.")
+    base = fill(req, opt)
+    # Then as many single products, largest MSME districts first, as fit.
+    head2 = "Single products include " if len(placed[top]) > 1 else "They include "
+    names: list[str] = []
+    for cid in [c for c in order if len(placed[c]) == 1]:
+        if word_count(f"{base} {head2}{join_list(names + [tagged(placed[cid][0])])}.") > ANSWER_MAX_WORDS:
+            break
+        names.append(tagged(placed[cid][0]))
+    return q, (f"{base} {head2}{join_list(names)}." if names else base), links
+
+
+def ranking_answers(data: Data, slug: str, root: str, csv_href: str) -> list[tuple[str, str, str]]:
+    """The answer-first questions of each ranking page."""
+    n = data.n
+    im = data.india_momentum
+    out = []
+    udyam_src = "Ministry of MSME, Lok Sabha Unstarred Question 2479"
+    if slug == "msme-registrations-by-district":
+        top, nxt = data.districts[:5], data.districts[5:7]
+        out.append((
+            "Which districts in India have the most MSMEs registered on Udyam?",
+            f"{join_list([f'{d.place} ({group(d.total)}{merged(d)})' for d in top])} have the most MSMEs registered on "
+            f"Udyam from FY2021-22 to FY2025-26 ({udyam_src}). "
+            f"{join_list([f'{d.place} ({group(d.total)})' for d in nxt])} come next. India’s total is "
+            f"{group(n['udyam']['total'])} across {data.ranked_cities} districts.",
+            f'<a href="#table">The top {TABLE_ROWS}</a> · <a href="{csv_href}" download>CSV of all '
+            f'{data.ranked_cities} districts</a>'))
+        rows = sorted([d for d in data.districts if d.informal], key=lambda d: (-d.informal["female_owned"], d.id))
+        by_state: dict[str, list[str]] = {}
+        for d in rows[:5]:
+            by_state.setdefault(d.state_name, []).append(f"{d.place} ({pct(d.informal['female_owned'])})")
+        sts = sorted([s for s in data.state_pages if (s.s.get("asuse") or {}).get("female_owned") is not None],
+                     key=lambda s: (-s.s["asuse"]["female_owned"], s.name))[:2]
+        st_lead = join_list([f"{s.name} ({pct(s.s['asuse']['female_owned'])})" for s in sts])
+        out.append((
+            "Which districts in India have the highest share of women-owned small businesses?",
+            f"By the NSO’s ASUSE 2025 survey (January to December 2025), women own the largest shares of proprietary "
+            f"informal non-farm enterprises in "
+            + "; ".join(f"{join_list(v)} in {k}" for k, v in by_state.items())
+            + f", against {pct(n['asuse']['female_owned'])} for India. Among states, "
+            f"{st_lead} lead. District figures "
+            f"are survey estimates, often with relative standard errors of 10–30%.",
+            f'<a href="{root}#lens=women_owned">Women-owned lens on the map</a> · <a href="{csv_href}" download>'
+            f'District CSV</a> (all {len(rows)} estimates, column women_owned_share_pct_asuse_2025)'))
+    elif slug == "msme-registrations-by-state":
+        fast = data.state_growth_ranking
+        f = fast[0]
+        out.append((
+            "Which Indian states have the fastest growth in new MSME registrations in the last three years?",
+            f"Comparing new Udyam registrations in {fy(FY_LAST)} with {fy(FY_BASE)}, three years earlier, {f.name} "
+            f"grew fastest, from {group(f.years[FY_BASE])} to {group(f.years[FY_LAST])} ({ratio(f.momentum)}). "
+            f"{join_list([f'{x.name} ({ratio(x.momentum)})' for x in fast[1:5]])} follow, then "
+            f"{join_list([f'{x.name} ({ratio(x.momentum)})' for x in fast[5:8]])}. India as a whole registered "
+            f"{ratio(im)} as many ({words(n['udyam_years'][FY_BASE])} to {words(n['udyam_years'][FY_LAST])}). "
+            f"Source: {udyam_src} (FY2021-22 to FY2025-26).",
+            f'<a href="#table">All states and union territories</a> · '
+            f'<a href="{root}rankings/fastest-growing-msme-districts/">Fastest-growing districts</a>'))
+    elif slug == "fastest-growing-msme-districts":
+        ne = [s for s in data.state_growth_ranking if s.abbr in NORTHEAST]
+        base = sum(s.years[FY_BASE] for s in ne)
+        last = sum(s.years[FY_LAST] for s in ne)
+        lead = ne[0]
+        dists = [d for d in data.growth_ranking if d.abbr in NORTHEAST]
+        first = dists[0]
+        where = "leads India" if first.growth_rank == 1 else f"ranks {ordinal(first.growth_rank)} in India"
+        req = [f"{lead.name}: new Udyam registrations in {fy(FY_LAST)} were {ratio(lead.momentum)} those of "
+               f"{fy(FY_BASE)} ({group(lead.years[FY_BASE])} to {group(lead.years[FY_LAST])})"
+               + (", the fastest of any state." if data.state_growth_ranking[0] is lead else "."),
+               f"{join_list([f'{s.name} ({ratio(s.momentum)})' for s in ne[1:4]])} follow; the "
+               f"{'eight' if len(ne) == 8 else group(len(ne))} northeastern states together grew "
+               f"{ratio(last / base)}, against India’s {ratio(im)}.",
+               f"Among districts with at least {group(RANK_MIN_BASE)} registrations in {fy(FY_BASE)}, "
+               f"{first.place}, {first.state_name} {where} at {ratio(first.momentum)} "
+               f"({group(first.years[FY_BASE])} to {group(first.years[FY_LAST])})."]
+        ahead = [f"{d.place}, {d.state_name} ({ratio(d.momentum)})" for d in dists[1:3]]
+        src = f"Source: {udyam_src}."
+        if ahead and word_count(" ".join(req + [src])) + 3 + word_count(join_list(ahead)) <= ANSWER_MAX_WORDS:
+            req[-1] = req[-1][:-1] + f", ahead of {join_list(ahead)}."
+        out.append((
+            "Where are MSME registrations growing fastest in the Northeast of India?",
+            " ".join(req + [src]),
+            " · ".join([state_link(s, root) for s in ne[:3]] + [f'<a href="#table">Fastest-growing districts in '
+                                                                 f'India</a>'])))
+    elif slug in ("sfurti-clusters-by-state", "mse-cdp-centres-by-state"):
+        def by_state(key):
+            return sorted([x for x in data.state_pages if x.s.get(key)], key=lambda x: (-x.s[key]["count"], x.name))
+
+        def leaders(groups):
+            return "; ".join(f"{join_list(names)} ({k}{' each' if len(names) > 1 else ''})" for k, names in groups)
+
+        sf_st = by_state("clusters")
+        sf_d = top_groups(Counter(f"{r[2]}, {r[0]}" for r in cluster_rows(data) if r[2]), 1)
+        cf_rows = cfc_rows(data)
+        cf_st = by_state("cfc")
+        cf_d = top_groups(Counter(f"{r[2]}, {r[0]}" for r in cf_rows), 2)
+        done = sum(1 for r in cf_rows if r[4] == "completed")
+        cf_when = data.sources["mse_cdp"]["vintage"].split("updated ")[-1]
+        sf_when = day(data.retrieved("sfurti"))
+        if slug == "sfurti-clusters-by-state":
+            out.append((
+                "Where are the SFURTI artisan clusters and MSE-CDP common facility centres in India?",
+                f"The Ministry of MSME’s SFURTI scheme lists {group(n['clusters']['count'])} traditional-industry "
+                f"artisan clusters, most in "
+                + join_list([f"{x.name} ({group(x.s['clusters']['count'])})" for x in sf_st[:4]])
+                + f"; {leaders(sf_d)} has the most of any district. Its MSE Cluster Development Programme lists "
+                f"{group(len(cf_rows))} common facility centres placed in districts, most in "
+                + join_list([f"{x.name} ({group(x.s['cfc']['count'])})" for x in cf_st[:3]])
+                + f"; {leaders(cf_d[:1])} has the most. Sources: SFURTI dashboard (as fetched on {sf_when}), MSE-CDP "
+                f"lists (updated {cf_when}).",
+                f'<a href="#table">SFURTI clusters by state</a> · <a href="{root}rankings/mse-cdp-centres-by-state/">'
+                f'MSE-CDP centres by state</a> · <a href="{csv_href}" download>CSV of every cluster</a>'))
+        else:
+            inds = top_groups(Counter(r[6] for r in cf_rows if r[6]), 3)
+            out.append((
+                "Where are the MSE-CDP common facility centres in India?",
+                f"The Ministry of MSME’s MSE Cluster Development Programme lists {group(len(cf_rows))} common "
+                f"facility centres placed in districts ({group(done)} completed, {group(len(cf_rows) - done)} "
+                f"ongoing), most in "
+                + join_list([f"{x.name} ({group(x.s['cfc']['count'])})" for x in cf_st[:4]])
+                + f". By district, {leaders(cf_d)} lead. The largest groups by industry are "
+                + join_list([f"{join_list([nm.lower() for nm in names])} ({k})" for k, names in inds])
+                + f". Source: MSE-CDP lists, updated {cf_when}.",
+                f'<a href="#table">Centres by state</a> · <a href="{root}rankings/sfurti-clusters-by-state/">SFURTI '
+                f'artisan clusters by state</a> · <a href="{csv_href}" download>CSV of every centre</a>'))
+    return out
 
 
 # --- district pages --------------------------------------------------------------------------------------------------
@@ -308,7 +660,9 @@ def district_page(data: Data, d: District) -> tuple[str, dict]:
                     f"enterprises, by the NSO’s ASUSE 2025 survey estimate (India: {pct(n['asuse']['female_owned'])}). "
                     f"The survey estimates {group(a['establishments'])} informal establishments in the district, "
                     f"{pct(a['registered'])} of them registered under some act."))
-    faq_html, faq_ld = H.faq(qas, page_url)
+    lead_qas = [x for x in (full(makers_answer(data, d, root)), full(cluster_answer(data, d, root))) if x]
+    faq_html, faq_ld = H.faq(qas, page_url, first=[(q, a) for q, a, _ in lead_qas])
+    answers_html = H.answers(lead_qas) if lead_qas else ""
 
     related = d.related()
     rel = "".join(f'<li><a href="{root}{r.path}">{esc(r.place)}</a> <span class="muted">{esc(r.state_name)} · '
@@ -330,6 +684,7 @@ def district_page(data: Data, d: District) -> tuple[str, dict]:
 <p class="lead">{nobreak(esc(summary))}</p>{note}
 <p class="cta"><a class="btn" href="{root}{d.hash}">Open {esc(d.place)} on the map <span aria-hidden="true">→</span></a>{on_map}</p>
 </header>
+{answers_html}
 <section aria-labelledby="figures"><h2 id="figures">Key figures</h2>
 {figures}
 <p class="note">Udyam counts registrations, which are free, voluntary and self-declared: a count measures registered enterprises, not all enterprises, and rises with outreach drives. ASUSE figures are survey estimates (relative standard errors are often 10–30% for a district). Per-1,000 rates use the Census 2011 population, the latest count.</p>
@@ -536,12 +891,20 @@ def state_page(data: Data, st: State) -> tuple[str, dict]:
                      + f'<p class="note">Districts with a page are linked to it; the others open on the map. Momentum '
                        f'is blank where fewer than {MOMENTUM_MIN_BASE} MSMEs registered in {fy(FY_BASE)}.</p></section>')
 
-    # GI products and clusters.
-    crafts = []
+    # GI products and clusters: the short answer first, then every product with the district it is placed in.
+    def gi_where(name):
+        cid = data.gi_placed.get((st.abbr, name))
+        if not cid:
+            return ""
+        x = data.district_by_id.get(cid)
+        return " · " + (page_link(x, root) if x else esc(data.city_by_id[cid]["name"]))
+
+    gi_qa = full(gi_answer(data, st, root))
+    crafts = [H.answer_qa(*gi_qa)] if gi_qa else []
     if gis:
         li = "".join(f"<li>{esc(g[0])} <span class=\"muted\">{esc(data.gi_kinds.get(g[1], ''))}"
-                     + (f" · listed {g[2]} times" if g[2] > 1 else "") + "</span></li>" for g in gis)
-        crafts.append(f"<h3>GI-tagged products ({len(gis)})</h3><ul class=\"list cols\">{li}</ul>")
+                     + (f" · listed {g[2]} times" if g[2] > 1 else "") + gi_where(g[0]) + "</span></li>" for g in gis)
+        crafts.append(f"<h3 id=\"gi-list\">GI-tagged products ({len(gis)})</h3><ul class=\"list cols\">{li}</ul>")
     if cl:
         secs = ", ".join(f"{esc(k.lower())} {v}" for k, v in sorted(cl["sectors"].items(), key=lambda kv: -kv[1]))
         crafts.append(f"<h3>SFURTI clusters</h3><p>{plural(cl['count'], 'cluster')} ({group(cl['functional'])} "
@@ -552,7 +915,7 @@ def state_page(data: Data, st: State) -> tuple[str, dict]:
                    f'<a href="{root}rankings/sfurti-clusters-by-state/">SFURTI clusters by state</a></p></section>'
                    if crafts else "")
 
-    faq_html, faq_ld = H.faq(qas, page_url)
+    faq_html, faq_ld = H.faq(qas, page_url, first=[gi_qa[:2]] if gi_qa else [])
     src_ids = (["udyam_districts", "udyam_states", "udyam_live_districts", "asuse_districts", "asuse_states", "census2011",
                 "sfurti", "mse_cdp", "gi_registry"] if u else ["udyam_states", "asuse_states", "gi_registry"])
     src = [x for x in (data.source_line(i) for i in src_ids) if x]
@@ -846,6 +1209,8 @@ def ranking_page(data: Data, slug: str, name: str) -> tuple[str, str, dict]:
     crumbs, crumb_ld = H.breadcrumbs([(H.SITE_NAME, ""), ("Rankings", "explore/#rankings"), (name, None)], root)
     src = [x for x in (data.source_line(i) for i in src_ids) if x]
     others = " · ".join(f'<a href="{root}rankings/{s}/">{esc(nm)}</a>' for s, nm in RANKINGS if s != slug)
+    lead_qas = [x for x in (full(qa) for qa in ranking_answers(data, slug, root, csv_href)) if x]
+    answers_html = H.answers(lead_qas) if lead_qas else ""
     body = f"""{crumbs}
 <header class="hero">
 <p class="kicker">Ranking · {group(count)} rows in the CSV</p>
@@ -853,6 +1218,7 @@ def ranking_page(data: Data, slug: str, name: str) -> tuple[str, str, dict]:
 <p class="lead">{nobreak(esc(lead))}</p>
 <p class="cta"><a class="btn" href="{csv_href}" download>Download the CSV <span aria-hidden="true">↓</span></a> <a class="btn ghost" href="{root}">Open the map</a></p>
 </header>
+{answers_html}
 <section aria-labelledby="table"><h2 id="table">{esc(name)}</h2>
 {table}
 <p class="note">{esc(notes)}</p>
@@ -870,6 +1236,8 @@ def ranking_page(data: Data, slug: str, name: str) -> tuple[str, str, dict]:
     graph = [{"@type": "WebPage", "@id": page_url, "url": page_url, "name": title, "description": desc,
               "inLanguage": "en-IN", "isPartOf": {"@id": H.url() + "#website"}, "publisher": {"@id": H.ORG["@id"]},
               "dateModified": data.build_date}, crumb_ld, dataset]
+    if lead_qas:
+        graph.append(H.faq_ld([(q, a) for q, a, _ in lead_qas], page_url))
     return (H.page(path=path, title=pick_title([title]), description=desc, body=body, graph=graph), csv_body,
             {"title": pick_title([title]), "description": desc, "csv": csv_name, "rows": count, "lead": lead})
 

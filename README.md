@@ -78,6 +78,12 @@ by `pipeline all`, after `build`) writes plain HTML from `web/data`, standard li
   Udyam registrations that pass a completeness rule (`pipeline/seo/model.py`);
 - `web/rankings/<slug>/` with CSVs in `web/downloads/`, an index at `web/explore/`, and `web/sitemap.xml`.
 
+Ranking, state and district pages carry short answers to the questions people ask of these figures (which districts
+have the most MSMEs, where registrations grow fastest, what a district's small manufacturers make, which clusters are
+around it, a state's GI products and their districts): 40–80 words each, with the leading figures, the source and its
+years, and links to the full table. A district's neighbours are the districts that share a hex edge with it on the map.
+Each page's one `FAQPage` JSON-LD carries the same words.
+
 Every figure is read from `web/data`, and the output is deterministic; `pipeline check` warns when the pages are older
 than the data.
 

@@ -133,7 +133,8 @@ class SeoPagesTest(unittest.TestCase):
             self.assertEqual(props["MSMEs registered on Udyam, FY2021-22 to FY2025-26"], u["total"])
             faq = next(g for g in graph if g["@type"] == "FAQPage")
             self.assertGreaterEqual(len(faq["mainEntity"]), 3)
-            self.assertIn(group(u["total"]), faq["mainEntity"][0]["acceptedAnswer"]["text"])
+            how_many = next(q for q in faq["mainEntity"] if q["name"].startswith("How many MSMEs"))
+            self.assertIn(group(u["total"]), how_many["acceptedAnswer"]["text"])
 
     def test_state_numbers_match_data(self):
         for st in self.data.states:
@@ -170,6 +171,71 @@ class SeoPagesTest(unittest.TestCase):
                          sum((s.get("clusters") or {}).get("count", 0) for s in self.data.states))
         self.assertEqual(len(rows("mse-cdp-centres-by-state")),
                          sum((s.get("cfc") or {}).get("count", 0) for s in self.data.states))
+
+    # --- answer-first blocks ------------------------------------------------------------------------------------
+    def answers_on(self, path):
+        """{question: answer text} of the answer-first blocks on one page (those followed by a line of links)."""
+        out = {}
+        for m in re.finditer(r'<div class="qa"><h3>(.*?)</h3><p>(.*?)</p><p class="note">.*?</p></div>',
+                             self.pages[path]):
+            out[html.unescape(m.group(1))] = html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))
+        return out
+
+    def test_answer_blocks_fit_and_match_the_faq(self):
+        for path in self.pages:
+            graph = json.loads(self.parsed[path].jsonld[0])["@graph"]
+            faqs = [g for g in graph if g["@type"] == "FAQPage"]
+            self.assertLessEqual(len(faqs), 1, path)
+            ld = {q["name"]: q["acceptedAnswer"]["text"] for f in faqs for q in f["mainEntity"]}
+            for q, a in self.answers_on(path).items():
+                self.assertTrue(pages.ANSWER_MIN_WORDS <= word_count(a) <= pages.ANSWER_MAX_WORDS,
+                                (path, q, word_count(a)))
+                self.assertEqual(ld.get(q), a, (path, q))
+
+    def test_answer_blocks_where_asked(self):
+        d, n = self.data, self.data.n
+        top = d.districts[0]
+        women = max((x for x in d.districts if x.informal), key=lambda x: x.informal["female_owned"])
+        fast = d.state_growth_ranking[0]
+        ne = next(s for s in d.state_growth_ranking if s.abbr in model.NORTHEAST)
+        up = d.state_page_by_abbr["UP"]
+        want = {
+            "rankings/msme-registrations-by-district/": [
+                ("Which districts in India have the most MSMEs registered on Udyam?", [top.place, group(top.total)]),
+                ("Which districts in India have the highest share of women-owned small businesses?",
+                 [women.place, f"{women.informal['female_owned'] * 100:.1f}%"])],
+            "rankings/msme-registrations-by-state/": [
+                ("Which Indian states have the fastest growth in new MSME registrations in the last three years?",
+                 [fast.name, ratio(fast.momentum)])],
+            "rankings/fastest-growing-msme-districts/": [
+                ("Where are MSME registrations growing fastest in the Northeast of India?",
+                 [ne.name, ratio(ne.momentum)])],
+            "rankings/sfurti-clusters-by-state/": [
+                ("Where are the SFURTI artisan clusters and MSE-CDP common facility centres in India?",
+                 [group(n["clusters"]["count"])])],
+            "rankings/mse-cdp-centres-by-state/": [("Where are the MSE-CDP common facility centres in India?", [])],
+            up.path: [(f"What are the GI-tagged products of {up.name}, and which districts do they come from?",
+                       [group(len(up.gi_names))])],
+        }
+        for slug in ("tiruppur", "ludhiana", "moradabad", "varanasi"):
+            x = next((x for x in d.paged_districts if x.slug == slug), None)
+            if x:
+                want[x.path] = [(f"What do the small manufacturers in {x.place} mostly make?",
+                                 [group(x.c["makers"]["units"])]),
+                                (f"Which industrial clusters for small businesses are there around {x.place}?", [])]
+        for path, qs in want.items():
+            got = self.answers_on(path + "index.html")
+            for q, figures in qs:
+                self.assertIn(q, got, path)
+                for f in figures:
+                    self.assertIn(f, got[q], (path, q))
+
+    def test_neighbours_are_mutual(self):
+        nb = self.data.neighbours
+        self.assertGreater(len(nb), 600)
+        for a, others in nb.items():
+            for b in others:
+                self.assertIn(a, nb.get(b, []), (a, b))
 
     # --- metadata, emptiness, links ----------------------------------------------------------------------------
     def test_titles_descriptions_canonicals(self):
