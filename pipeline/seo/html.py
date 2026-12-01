@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 
-from .fmt import esc, nobreak
+from .fmt import curly, esc, nobreak
 
 # The published address. Canonicals, og:url, JSON-LD and the sitemap use it; links between pages are relative, so the
 # pages also work from `python3 -m http.server --directory web`. Change it with web/index.html's canonical if you host
@@ -55,13 +55,33 @@ def breadcrumbs(items: list[tuple[str, str | None]], root: str) -> tuple[str, di
     return nav, data
 
 
-def faq(qas: list[tuple[str, str]], page_url: str) -> tuple[str, dict]:
-    """Visible questions and answers plus the FAQPage that mirrors them word for word."""
+def faq_ld(qas: list[tuple[str, str]], page_url: str) -> dict:
+    """The page's one FAQPage: every question shown on it, in page order, answers word for word (with the curly
+    apostrophes esc() gives the visible text)."""
+    return {"@type": "FAQPage", "@id": page_url + "#faq", "mainEntity": [
+        {"@type": "Question", "name": curly(q), "acceptedAnswer": {"@type": "Answer", "text": curly(a)}}
+        for q, a in qas]}
+
+
+def faq(qas: list[tuple[str, str]], page_url: str, first: list[tuple[str, str]] = ()) -> tuple[str, dict]:
+    """Visible questions and answers plus the FAQPage that mirrors them word for word. `first` are the questions an
+    answers() block already shows higher up the page: they lead the same FAQPage and are not repeated here."""
     body = "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{nobreak(esc(a))}</p></div>' for q, a in qas)
     html = f'<section aria-labelledby="faq"><h2 id="faq">Questions</h2>{body}</section>'
-    data = {"@type": "FAQPage", "@id": page_url + "#faq", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}
-    return html, data
+    return html, faq_ld(list(first) + list(qas), page_url)
+
+
+def answer_qa(q: str, a: str, links: str = "") -> str:
+    """One answer-first question: the question, a short direct answer, then links to the full figures."""
+    more = f'<p class="note">{links}</p>' if links else ""
+    return f'<div class="qa"><h3>{esc(q)}</h3><p>{nobreak(esc(a))}</p>{more}</div>'
+
+
+def answers(items: list[tuple[str, str, str]], anchor: str = "answers") -> str:
+    """Answer-first block near the top of a page: (question, answer, links HTML) for each question."""
+    title = "Short answer" if len(items) == 1 else "Short answers"
+    body = "".join(answer_qa(*x) for x in items)
+    return f'<section aria-labelledby="{anchor}"><h2 id="{anchor}">{title}</h2>{body}</section>'
 
 
 def sources_list(lines: list[dict]) -> str:

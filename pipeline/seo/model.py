@@ -11,7 +11,11 @@ import re
 from functools import cached_property
 from pathlib import Path
 
+from ..core.hexgrid import HexGrid
 from . import fmt
+
+# The eight states of the North Eastern Region, for the ranking pages' answers about the Northeast.
+NORTHEAST = ("AR", "AS", "MN", "ML", "MZ", "NL", "SK", "TR")
 
 # Momentum = new Udyam registrations in FY2025-26 ÷ FY2022-23, as in the Momentum lens and the city panel.
 FY_BASE, FY_LAST = "2022-23", "2025-26"
@@ -165,6 +169,28 @@ class Data:
     def districts_in(self, abbr: str) -> list["District"]:
         return [d for d in self.districts if d.abbr == abbr]
 
+    @cached_property
+    def district_by_id(self) -> dict[str, "District"]:
+        return {d.id: d for d in self.districts}
+
+    @cached_property
+    def neighbours(self) -> dict[str, list[str]]:
+        """{city id: ids of the cities whose districts share a hex edge with it on the map}: what "around" a district
+        means on the district pages. Read from world.json's hex grid, the same cells the map draws."""
+        world = _load(self.dir, "world")
+        grid = HexGrid(**world["grid"])
+        by_geoid = {g: c["id"] for c in self.cities for g in c.get("counties") or []}
+        cell_city = [by_geoid.get(world["counties"][k]["geoid"]) if k >= 0 else None for k in world["county"]]
+        out: dict[str, set[str]] = {}
+        for i, cid in enumerate(cell_city):
+            if cid is None:
+                continue
+            for j in grid.neighbours(i):
+                other = cell_city[j]
+                if other and other != cid:
+                    out.setdefault(cid, set()).add(other)
+        return {k: sorted(v) for k, v in out.items()}
+
     # --- states -----------------------------------------------------------------------------------------------------
     @cached_property
     def state_pages(self) -> list["State"]:
@@ -184,6 +210,15 @@ class Data:
         if kind == "gi":
             return [i for i in self.resources.get("items", []) if i["type"].startswith("gi_")]
         return [i for i in self.resources.get("items", []) if i["type"] == kind]
+
+    @cached_property
+    def gi_placed(self) -> dict[tuple[str, str], str]:
+        """{(state abbr, GI name): city id} for the GI products placed in a district (resources.json, as on the map)."""
+        out: dict[tuple[str, str], str] = {}
+        for i in self.items("gi"):
+            if i.get("cbsa"):
+                out.setdefault((i["state"], i["name"]), i["cbsa"])
+        return out
 
     def fam(self, fid: str) -> str:
         return self.families.get(fid, fid)
