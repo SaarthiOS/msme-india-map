@@ -41,9 +41,7 @@ async function loadJSON(name, optional = false) {
 // The home view: a link without a lens opens on this lens (#lens=terrain asks for the plain map). Momentum, FY2025-26
 // Udyam registrations ÷ FY2022-23, is the home: India 1.7×, the Northeast 3–4×. Resource icons start hidden (R).
 const HOME_LENS = "momentum";
-// ... and it opens on one state at state zoom (no panel): Gujarat. A link with a place in it, and the reset-view
-// button, still give their own view (the reset is the whole country).
-const HOME_STATE = "GJ";
+// ... and it opens on the whole country, on phones and desktops alike. A link with a place in it gives its own view.
 // City ids that changed when the union territories got hexes of their own (29 Nov 2026): old links still open them.
 const CITY_ALIAS = {
   "PB-chandigarh": "CH-chandigarh", "TN-puducherry": "PY-puducherry", "TN-karaikal": "PY-karaikal",
@@ -477,9 +475,8 @@ async function main() {
     if (!Number.isFinite(x0)) return { x0: HOME_M, y0: HOME_M, x1: world.width - HOME_M, y1: world.height - HOME_M };
     return { x0: x0 - g.R, y0: y0 - g.R, x1: x1 + g.R, y1: y1 + g.R };
   })();
-  // Portrait phones: the whole country would be a thin strip between big bands of fog, so start closer in.
+  // Portrait phones: the whole country fills the width (India is about as tall as it is wide).
   const isPortraitPhone = () => cam.w <= 700 && cam.h > cam.w * 1.15;
-  const PORTRAIT_ZOOM = 1.3; // the country fills the width (Maine and Washington crop a little; banners stay on screen)
   // The scale that frames the whole land in the visible area (URL zoom levels are relative to it).
   const fitIn = (a, padFrac = 0.1) => {
     const padX = Math.min(HOME_PAD_X, (a.x1 - a.x0) * padFrac);
@@ -497,28 +494,32 @@ async function main() {
   }
   // Centre and scale of the home view.
   function homeView() {
-    const fs = fitScale();
-    const s = isPortraitPhone() ? fs * PORTRAIT_ZOOM : fs;
+    const s = fitScale();
     const a = visibleArea(false, false);
     const cx = (landBox.x0 + landBox.x1) / 2, cy = (landBox.y0 + landBox.y1) / 2;
     // Put the land's centre in the middle of the visible area, not of the whole canvas.
-    return { x: cx - ((a.x0 + a.x1) / 2 - cam.w / 2) / s, y: cy - ((a.y0 + a.y1) / 2 - cam.h / 2) / s, s, fs };
+    return { x: cx - ((a.x0 + a.x1) / 2 - cam.w / 2) / s, y: cy - ((a.y0 + a.y1) / 2 - cam.h / 2) / s, s, fs: s };
   }
-  // The opening view: HOME_STATE framed in the visible part of the map (left of the lens picker while it is open
-  // on a desktop), at state zoom with a little context, like opening the state but without its panel. Until the map
-  // is moved it is re-fitted on resize, and it re-centres when the picker closes.
+  // The opening view: the whole country framed in the part of the map the lens picker leaves free while it is open
+  // (left of it on a desktop, above it on a phone). Until the map is moved it is re-fitted on resize, and it grows to
+  // the whole visible map when the picker closes.
   function startView() {
-    const idx = w.raw.states.findIndex((st) => st.abbr === HOME_STATE);
-    const b = idx >= 0 ? stateBox(idx) : null;
-    if (!b) return null;
     const a = { ...visibleArea(false, false) };
-    const pk = !isMobile() && dock.pickerOpen ? document.getElementById("lens-picker").getBoundingClientRect() : null;
-    if (pk && pk.width) a.x1 = Math.max(a.x0 + 200, Math.min(a.x1, pk.left - 16));
-    const pad = 36;
-    const fit = Math.min((a.x1 - a.x0 - 2 * pad) / (b.x1 - b.x0), (a.y1 - a.y0 - 2 * pad) / (b.y1 - b.y0));
-    const s = cam.clampScale(Math.min(2.2, Math.max(fitScale(), fit * 0.85)));
+    const pk = dock.pickerOpen ? document.getElementById("lens-picker").getBoundingClientRect() : null;
+    const beside = !!(pk && pk.width && pk.height);
+    if (beside && isMobile()) a.y1 = Math.max(a.y0 + 160, Math.min(a.y1, pk.top - 8));
+    // (beside it only where that leaves room for a readable country; tablets and small laptops frame the whole map)
+    else if (beside && pk.left - 16 - a.x0 >= 560) a.x1 = Math.min(a.x1, pk.left - 16);
+    else if (isMobile()) {
+      // on a phone the lens legend sits across the bottom of the map: keep the country above it
+      const lg = document.getElementById("legend").getBoundingClientRect();
+      if (lg.height > 0 && lg.top > a.y0) a.y1 = Math.max(a.y0 + 160, Math.min(a.y1, lg.top - 8));
+    }
+    const s = fitIn(a);
+    cam.minScale = Math.min(cam.minScale, s); // beside the picker the country can be smaller than the zoom-out limit
+    const cx = (landBox.x0 + landBox.x1) / 2, cy = (landBox.y0 + landBox.y1) / 2;
     const vx = (a.x0 + a.x1) / 2, vy = (a.y0 + a.y1) / 2;
-    return { x: (b.x0 + b.x1) / 2 - (vx - cam.w / 2) / s, y: (b.y0 + b.y1) / 2 - (vy - cam.h / 2) / s, s, picker: !!pk };
+    return { x: cx - (vx - cam.w / 2) / s, y: cy - (vy - cam.h / 2) / s, s, picker: beside };
   }
   function goStart() {
     if (!home()) return; // the whole-country fit first: it sets the zoom limits
@@ -530,18 +531,21 @@ async function main() {
     pickerNudged = v.picker;
     requestDraw();
   }
-  // When the picker goes, the map glides to centre the state again, unless the press that closed it was on the map
+  // When the picker goes, the map glides to frame the country again, unless the press that closed it was on the map
   // itself (the visitor is already panning or picking a place) or the map has been moved since.
   let pickerNudged = false;
   function pickerClosed(target) {
     if (!pickerNudged) return;
     pickerNudged = false;
     if (userMoved || target === canvas) return;
-    const v = startView();
-    if (!v) return;
-    if (reduced()) { cam.scale = v.s; cam.x = v.x; cam.y = v.y; }
-    else cam.flyTo(v.x, v.y, v.s, 600);
-    requestDraw();
+    // A frame later: the legend the picker hid comes back after this callback, and startView frames around it.
+    requestAnimationFrame(() => {
+      if (userMoved) return;
+      const v = startView();
+      if (reduced()) { cam.scale = v.s; cam.x = v.x; cam.y = v.y; }
+      else cam.flyTo(v.x, v.y, v.s, 600);
+      requestDraw();
+    });
   }
   function home() {
     if (!(cam.w > 160 && cam.h > 160)) return false; // hidden or still being laid out

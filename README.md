@@ -11,7 +11,7 @@ India. How usaciv works, file by file, is in [docs/reverse-engineering/](docs/re
 
 ![The home view: MSME registration momentum by district](docs/screenshots/home.png)
 
-The map opens zoomed to **Gujarat**, on the **Momentum** lens: new Udyam registrations in FY2025-26 ÷ FY2022-23 in every district (India 1.7×; Meghalaya 3.8×, Arunachal Pradesh 3.0×, Telangana 2.7×). A link with `#lens=…` opens any other lens; `#lens=terrain` gives the plain map.
+The map opens on the **whole of India**, on the **Momentum** lens: new Udyam registrations in FY2025-26 ÷ FY2022-23 in every district (India 1.7×; Meghalaya 3.8×, Arunachal Pradesh 3.0×, Telangana 2.7×). A link with `#lens=…` opens any other lens; `#lens=terrain` gives the plain map.
 
 **Motion.** On the home page the districts light up out of a darkened map, highest momentum first, and the top-bar figures count up. Lenses cross-fade, resource icons pop in from the centre outwards, a selected city sends out a ring, panels slide in with their numbers counting up and bars growing, and a hovered banner lifts. Every effect is short, runs once per action, never blocks input and is off when the device asks for reduced motion (`web/js/ui/motion.js`; the map effects are in `main.js`).
 
