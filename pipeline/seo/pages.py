@@ -1252,7 +1252,7 @@ def licence_html(data: Data, root: str) -> str:
     return f"""<section aria-labelledby="licence"><h2 id="licence">Licence and credit</h2>
 <p>The code is open source under the <a href="{H.REPO}/blob/main/LICENSE" rel="noopener">MIT License</a> (<a href="{H.REPO}" rel="noopener">github.com/SaarthiOS/msme-india-map</a>). It is a fork of <a href="{H.USACIV}" rel="noopener">usaciv</a> by Andrej Karpathy (MIT), which draws the United States the same way; this India map is an independent project, not affiliated with or endorsed by him.</p>
 <p>The MIT License covers the code only. The data keep their publishers’ licences: Government of India open data (the Government Open Data License – India for data.gov.in, and the terms of the Ministry of MSME, NSO, the Registrar General and Census Commissioner, DPIIT and the GI Registry); district boundaries ODbL 1.0 (geoBoundaries) and CC BY 2.5 IN (DataMeet); GeoNames CC BY 4.0; Natural Earth and NOAA ETOPO public domain; NASA MODIS land cover. The CSV downloads here are derived from those sources; cite the original publishers.</p>
-<p>Made by <a href="https://saarthios.com" rel="noopener">SaarthiOS</a>, an Indian company building AI co-workers for businesses that run on Tally, SAP, Excel and WhatsApp. The map is an independent visualisation, not an official publication of the Government of India; read the <a href="{root}#legal">legal disclaimer</a>.</p>
+<p>Made by <a href="https://saarthios.com" rel="noopener">SaarthiOS</a>, an Indian company building AI employees for businesses that run on Tally, SAP, Excel and WhatsApp. The map is an independent visualisation, not an official publication of the Government of India; read the <a href="{root}#legal">legal disclaimer</a>.</p>
 </section>"""
 
 
@@ -1380,7 +1380,7 @@ def about_section(data: Data) -> str:
     <p>Udyam registration is free, voluntary and self-declared, so a count measures registered enterprises, not all enterprises. ASUSE figures are survey estimates. Where a figure here differs from an official release, the official release prevails; see the <a href="#legal">legal disclaimer</a>.</p>
     <h2>Licence and credit</h2>
     <p>Code: MIT License (<a href="{H.REPO}" rel="noopener">github.com/SaarthiOS/msme-india-map</a>). Data: each dataset keeps its publisher’s licence, mostly Government of India open data. The map is a fork of <a href="{H.USACIV}" rel="noopener">usaciv</a> by Andrej Karpathy (MIT), an independent project not affiliated with or endorsed by him, and not an official publication of the Government of India.</p>
-    <p class="about-made">Made by <a href="https://saarthios.com" rel="noopener">SaarthiOS</a>, which builds AI co-workers for Indian companies that run on Tally, SAP, Excel and WhatsApp (<a href="{esc(H.saarthi_link('about'))}" rel="noopener">for MSMEs</a>) · Made in India.</p>
+    <p class="about-made">Made by <a href="https://saarthios.com" rel="noopener">SaarthiOS</a>, which builds AI employees for Indian companies that run on Tally, SAP, Excel and WhatsApp (<a href="{esc(H.saarthi_link('about'))}" rel="noopener">for MSMEs</a>) · Made in India.</p>
   </article>
 </div>"""
 

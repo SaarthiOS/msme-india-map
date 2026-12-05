@@ -97,7 +97,7 @@ def sources_list(lines: list[dict]) -> str:
 
 def saarthi_line(place: str, campaign: str) -> str:
     return (f'<p class="saarthi"><a href="{esc(saarthi_link(campaign))}" rel="noopener">Run an MSME in {esc(place)}? '
-            f'SaarthiOS builds AI co-workers for Tally and WhatsApp businesses <span aria-hidden="true">→</span></a></p>')
+            f'SaarthiOS builds AI employees for Tally and WhatsApp businesses <span aria-hidden="true">→</span></a></p>')
 
 
 def page(*, path: str, title: str, description: str, body: str, graph: list[dict], og_type: str = "article") -> str:
