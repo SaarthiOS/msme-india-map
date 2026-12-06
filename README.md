@@ -111,6 +111,23 @@ Kongu belt; Varanasi's City View (16 GI products, silk); the top five states; th
 from `web/data` at render time. Set `CONFIG.url` at the top of the storyboard once the site is live, and render
 again. `web/dev` is left out of the deploy package.
 
+**Daily Reels.** `dev/trailer.html?reel=<id>` renders one of 12 short vertical Reels (15–22 s, 1080×1920) for the
+launch calendar, one region or theme a day:
+- the Northeast surge;
+- Uttar Pradesh;
+- how it was built;
+- women owners;
+- guess the state;
+- Maharashtra and Gujarat;
+- Telangana and Andhra Pradesh;
+- crafts and GI;
+- the East;
+- the South;
+- the informal economy;
+- the centre and north.
+
+The storyboards are in `web/dev/trailer/reels.js`. Each opens on its hook number, flies to the places it names and ends on the site's address. The Reels use the trailer's renderer, data and score, and every number is read from `web/data`. A Reel whose claim ("the most of any state") no longer holds in the data refuses to build.
+
 ## Status
 
 The **MVP** is done:
