@@ -9,8 +9,10 @@
 //   audio({save})           render only the score (no video): returns its stats; save=true POSTs trailer_audio.wav
 //   progress, state         progress text and {phase, frame, frames, error, bytes, ms}
 //   blob                    the last MP4 (Download MP4 saves it)
+//   reels                   the Reels (reels.js) as [{id, day, date, title}]; ?reel=<id> renders one instead
 import { loadStage } from "./stage.js";
-import { buildStoryboard, activeShots, CONFIG, W, H, VERT } from "./storyboard.js";
+import { buildStoryboard, activeShots, CONFIG, W, H, VERT, REEL } from "./storyboard.js";
+import { REELS, buildReel } from "./reels.js";
 import { muxMp4, parseBoxes, findBox, tracksOf } from "./mp4.js";
 import { runMp4SelfTest } from "./mp4.test.js";
 import { smooth, easeOut } from "./overlays.js";
@@ -37,7 +39,7 @@ const say = (msg, err = false) => {
 let stage, sb;
 try {
   stage = await loadStage("../data/");
-  sb = buildStoryboard(stage, CONFIG);
+  sb = REEL ? buildReel(stage, REEL) : buildStoryboard(stage, CONFIG);
 } catch (err) {
   say(`Could not load: ${err.message}`, true);
   T.state = { phase: "error", error: String(err.stack || err) };
@@ -56,7 +58,7 @@ preview.width = W;
 preview.height = H;
 preview.style.aspectRatio = `${W} / ${H}`;
 if (VERT) preview.style.maxWidth = "460px";
-const FILE = VERT ? "trailer-vertical.mp4" : "trailer.mp4";
+const FILE = REEL ? `reel-${REEL}.mp4` : VERT ? "trailer-vertical.mp4" : "trailer.mp4";
 
 function setSS(ss) {
   if (ss === SS) return;
@@ -133,7 +135,7 @@ function renderFrame(i) {
   }
   fctx.globalAlpha = 1;
   // the opening rises from half-dark (frame 0 already shows the map and the title coming in)
-  const fadeIn = 0.5 * (1 - smooth(t / 0.7));
+  const fadeIn = (sb.fadeIn ?? 0.5) * (1 - smooth(t / 0.7)); // (a Reel opens bright: a feed shows its first frame)
   if (fadeIn > 0) {
     fctx.fillStyle = `rgba(0,0,0,${fadeIn})`;
     fctx.fillRect(0, 0, W, H);
@@ -159,6 +161,12 @@ function featherWorld(ctx, frame) {
     ctx.fillStyle = lg;
     ctx.fillRect(rx, ry, rw, rh);
   };
+  // past the edge: the same solid ocean the feather fades from (the renderer leaves it a shade lighter)
+  ctx.fillStyle = solid;
+  if (x0 > 0) ctx.fillRect(0, 0, x0, H);
+  if (x1 < W) ctx.fillRect(x1, 0, W - x1, H);
+  if (y0 > 0) ctx.fillRect(0, 0, W, y0);
+  if (y1 < H) ctx.fillRect(0, y1, W, H - y1);
   if (x0 > -FEATHER) band(x0, 0, x0 + FEATHER, 0, x0, 0, FEATHER, H);
   if (x1 < W + FEATHER) band(x1, 0, x1 - FEATHER, 0, x1 - FEATHER, 0, FEATHER, H);
   if (y0 > -FEATHER) band(0, y0, 0, y0 + FEATHER, 0, y0, W, FEATHER);
@@ -190,7 +198,7 @@ T.preview = (i) => {
 };
 
 async function post(name, blob) {
-  const r = await fetch(RECEIVER + name, { method: "POST", body: blob });
+  const r = await fetch(RECEIVER + (REEL ? `${REEL}/` : "") + name, { method: "POST", body: blob });
   if (!r.ok) throw new Error(`receiver: ${name}: HTTP ${r.status}`);
 }
 const jpeg = (cv, q = 0.9) => new Promise((res) => cv.toBlob(res, "image/jpeg", q));
@@ -424,6 +432,14 @@ T.render = async ({ save = false, sound = $("opt-sound").checked } = {}) => {
 };
 
 // --- UI ----------------------------------------------------------------------------------------------------------
+T.reels = REELS.map(({ id, day, date, title }) => ({ id, day, date, title }));
+for (const r of REELS) {
+  const a = document.createElement("a");
+  a.href = `?reel=${r.id}`;
+  a.textContent = `${r.day} ${r.title}`;
+  if (r.id === REEL) a.setAttribute("aria-current", "page");
+  $("reels").append(a, " ");
+}
 $("scrub").max = String(sb.frames - 1);
 $("scrub").addEventListener("input", (e) => T.preview(+e.target.value));
 $("opt-ss").addEventListener("change", (e) => setSS(e.target.checked ? 2 : 1));
@@ -467,4 +483,4 @@ T.sb = sb;
 T.state = { phase: "ready" };
 $("btn-render").disabled = false;
 T.preview(0);
-say(`Ready: ${sb.frames} frames at ${sb.fps} fps. Press Render.`);
+say(`Ready${REEL ? `: Reel "${sb.meta.title}" (${sb.meta.day}, ${sb.meta.date}),` : ":"} ${sb.frames} frames at ${sb.fps} fps. Press Render.`);

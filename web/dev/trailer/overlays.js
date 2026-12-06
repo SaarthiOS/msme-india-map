@@ -218,7 +218,59 @@ export function endCard(ctx, W, H, cfg, lines, alpha, k = 1) {
     ctx.globalAlpha = alpha * smooth(k * 2 - 0.4);
     plainText(ctx, cta, W / 2, cy + 290 + dy, `600 ${cfg.url ? 54 : 44}px ${SANS}`, "#ffffff", { track: cfg.url ? 1 : 3, maxW });
   }
+  if (lines.by) {
+    ctx.globalAlpha = alpha * smooth(k * 2 - 0.7);
+    plainText(ctx, lines.by, W / 2, cy + 372 + dy, `500 34px ${SANS}`, INK_DIM, { track: 2, maxW });
+  }
   ctx.restore();
+}
+
+/** A shade from the top edge down (behind a Reel's hook text): `a` at the top, clear at h. */
+export function topShade(ctx, W, h, a) {
+  if (a <= 0) return;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, `rgba(5,9,15,${a})`);
+  g.addColorStop(0.6, `rgba(5,9,15,${a * 0.7})`);
+  g.addColorStop(1, "rgba(5,9,15,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, h);
+}
+
+/**
+ * A Reel's hook, centred in the top of the tall frame: {kicker (small caps between two rules), big (the number, in
+ * engraved gold), line (one or two lines of plain text)}. k: 0..1 reveal (the number settles from a little larger).
+ * Returns the y just under the text.
+ */
+export function hookCard(ctx, W, H, c, alpha, k = 1) {
+  if (alpha <= 0) return 0;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const maxW = W - 2 * SAFE_V.left;
+  let y = SAFE_V.top + 40;
+  if (c.kicker) {
+    ctx.font = `600 32px ${SANS}`;
+    spacing(ctx, 6);
+    const kw = ctx.measureText(c.kicker.toUpperCase()).width;
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(W / 2 - kw / 2 - 74, y - 12, 50, 3);
+    ctx.fillRect(W / 2 + kw / 2 + 24, y - 12, 50, 3);
+    plainText(ctx, c.kicker.toUpperCase(), W / 2, y, `600 32px ${SANS}`, GOLD_HI, { track: 6, maxW: maxW - 160 });
+  }
+  const px = (c.bigPx || 210) * (1.06 - 0.06 * easeOut(k));
+  y += 40 + px * 0.86;
+  goldText(ctx, c.big, W / 2, y, px, { track: 0.02, maxW });
+  y += 40;
+  if (c.line) {
+    ctx.save();
+    ctx.globalAlpha *= smooth(k * 1.6 - 0.2);
+    const font = `600 48px ${SANS}`;
+    ctx.font = font;
+    const lines = wrapLines(ctx, c.line, maxW - 20, 3);
+    lines.forEach((ln) => { y += 60; plainText(ctx, ln, W / 2, y, font, INK, { maxW }); });
+    ctx.restore();
+  }
+  ctx.restore();
+  return y;
 }
 
 /** The italic subtitle under a card's title: one line, or wrapped onto two in the vertical frame. Returns the count. */
@@ -575,7 +627,8 @@ export function leaderboard(ctx, W, H, B, alpha, tt) {
   ctx.save();
   ctx.globalAlpha = alpha;
   const rowH = 74, bw = VERT ? W - 2 * SAFE_V.left : 700, x = VERT ? SAFE_V.left : W - bw - 80, y = VERT ? SAFE_V.top : 70;
-  const h = 96 + B.rows.length * rowH + 20;
+  const noteH = B.note ? 70 : 0;
+  const h = 96 + B.rows.length * rowH + 20 + noteH;
   ctx.beginPath();
   ctx.roundRect(x, y, bw, h, 14);
   const g = ctx.createLinearGradient(0, y, 0, y + h);
@@ -633,6 +686,15 @@ export function leaderboard(ctx, W, H, B, alpha, tt) {
     ctx.fillRect(tx, ty, tw * (r.value / max) * grow, 10);
     ctx.restore();
   });
+  if (B.note) {
+    const a = smooth((tt - 0.4 - B.rows.length * 0.22) / 0.4);
+    if (a > 0) {
+      ctx.save();
+      ctx.globalAlpha *= a;
+      plainText(ctx, B.note, x + 34, y + 96 + B.rows.length * rowH + 34, `600 34px ${SANS}`, INK, { align: "left", maxW: bw - 68 });
+      ctx.restore();
+    }
+  }
   if (B.source) {
     ctx.font = `500 19px ${SANS}`;
     spacing(ctx, 0.5);

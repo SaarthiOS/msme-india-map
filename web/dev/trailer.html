@@ -31,6 +31,8 @@
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0; }
     p.note { color: var(--ink-dim); max-width: 900px; }
     code { color: var(--gold-bright); }
+    .reels a { color: var(--gold-bright); font-size: 12px; margin-right: 6px; }
+    .reels a[aria-current] { color: #fff; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -44,6 +46,7 @@
     <label><input type="checkbox" id="opt-sound" checked> Sound</label>
   </header>
   <main>
+    <p class="row reels">Daily Reels (9:16, 15–22 s, one per day of the launch calendar): <span id="reels"></span></p>
     <canvas id="preview" width="1920" height="1080"></canvas>
     <div class="row">
       <label>Scrub <input type="range" id="scrub" min="0" max="899" value="0" step="1"></label>
@@ -53,7 +56,8 @@
     <p class="note">Renders the 36-second launch trailer frame by frame (1920×1080, or 1080×1920 with ?format=vertical; 30 fps, H.264) with the app's own
       renderer and data, entirely in this tab (WebCodecs + a small MP4 writer, no installs). With Sound on, the score
       (<code>dev/trailer/score.js</code>, synthesised in code and timed to the storyboard) is mixed in as AAC. Rendering is not real time;
-      leave the tab open until it finishes. The title, tagline and URL are set at the top of <code>dev/trailer/storyboard.js</code>.</p>
+      leave the tab open until it finishes. The title, tagline and URL are set at the top of <code>dev/trailer/storyboard.js</code>.
+      The daily Reels are written in <code>dev/trailer/reels.js</code>: the same renderer, data and score, cut to 15–22 s for one region or theme each.</p>
   </main>
   <script type="module" src="trailer/main.js"></script>
 </body>

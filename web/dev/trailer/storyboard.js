@@ -20,44 +20,47 @@ import { lensScale } from "../../js/world.js";
 
 export const FPS = 30;
 // ?format=vertical renders the 1080×1920 cut for Reels and Shorts (same shots, music and timing, re-framed).
-export const VERT = typeof location !== "undefined" && new URLSearchParams(location.search).get("format") === "vertical";
+// ?reel=<id> renders one of the short vertical Reels in reels.js (always 1080×1920).
+const Q = typeof location !== "undefined" ? new URLSearchParams(location.search) : new URLSearchParams();
+export const REEL = Q.get("reel");
+export const VERT = Q.get("format") === "vertical" || !!REEL;
 export const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080;
 setVertical(VERT);
 const FADE = 0.45; // crossfade between shots, s
 
 // --- number formatting (Indian numbering) ------------------------------------------------------------------------
-const int = (v) => Math.round(v).toLocaleString("en-IN");
-const lakh = (v) => `${(v / 1e5).toFixed(1)} lakh`;
-const crore = (v) => `${(v / 1e7).toFixed(1)} crore`;
+export const int = (v) => Math.round(v).toLocaleString("en-IN");
+export const lakh = (v) => `${(v / 1e5).toFixed(1)} lakh`;
+export const crore = (v) => `${(v / 1e7).toFixed(1)} crore`;
 const short = (v) => (v >= 1e7 ? `${(v / 1e7).toFixed(1)} Cr` : v >= 1e5 ? `${(v / 1e5).toFixed(1)}L` : int(v));
-const times = (v) => `${v.toFixed(1)}×`;
-const momentumOf = (o) => {
+export const times = (v) => `${v.toFixed(1)}×`;
+export const momentumOf = (o) => {
   const y = o?.udyam_years || {};
   return y["2022-23"] >= 50 && y["2025-26"] != null ? y["2025-26"] / y["2022-23"] : null;
 };
 
 // --- camera -----------------------------------------------------------------------------------------------------
 /** Interpolate two camera keys: position linearly, zoom geometrically (so a zoom feels even). */
-function camAt(a, b, k) {
+export function camAt(a, b, k) {
   return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), rpx: Math.exp(lerp(Math.log(a.rpx), Math.log(b.rpx), k)) };
 }
 /** A zoom between two keys that keeps the ground under the moving point steady (no swing). */
-function camZoom(a, b, k) {
+export function camZoom(a, b, k) {
   const rpx = Math.exp(lerp(Math.log(a.rpx), Math.log(b.rpx), k));
   const u = Math.abs(1 / b.rpx - 1 / a.rpx) < 1e-9 ? k : (1 / rpx - 1 / a.rpx) / (1 / b.rpx - 1 / a.rpx);
   return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), rpx };
 }
 /** A flight between two far-apart keys: it rises (zooms out by up to 1 + h) mid-way, so the ground never streaks. */
-function camFly(a, b, k, h = 4) {
+export function camFly(a, b, k, h = 4) {
   const c = camAt(a, b, k);
   return { ...c, rpx: c.rpx / (1 + h * Math.sin(Math.PI * k)) };
 }
-const smoother = (k) => { k = clamp01(k); return k * k * k * (k * (6 * k - 15) + 10); };
-const glide = (k) => 0.35 * clamp01(k) + 0.65 * smooth(k);
-const easeOutQ = (k) => 1 - (1 - clamp01(k) ** 1.3) ** 4;
+export const smoother = (k) => { k = clamp01(k); return k * k * k * (k * (6 * k - 15) + 10); };
+export const glide = (k) => 0.35 * clamp01(k) + 0.65 * smooth(k);
+export const easeOutQ = (k) => 1 - (1 - clamp01(k) ** 1.3) ** 4;
 
 /** Everything the storyboard reads from the data, gathered once (so the words are checkable in one place). */
-function gatherFacts(stage) {
+export function gatherFacts(stage) {
   const { data, w } = stage;
   const g = w.grid;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -91,7 +94,7 @@ function gatherFacts(stage) {
 }
 
 /** The land hexes in `groups` equal groups by a lens's value, highest first (cells without a value last). */
-function revealGroups(stage, lensId, groups = 10) {
+export function revealGroups(stage, lensId, groups = 10) {
   const { w } = stage, g = w.grid, lens = stage.lensById.get(lensId), t = lensScale(lens);
   const cells = [];
   for (let i = 0; i < g.size; i++) {
@@ -109,6 +112,40 @@ function revealGroups(stage, lensId, groups = 10) {
     p.closePath();
   });
   return paths;
+}
+
+/** The City View panel's contents for a district: stats, GI products, what it makes, its craft clusters. */
+export function cityPanelFor(stage, city, { clusters = VERT ? 0 : 1 } = {}) {
+  const { data } = stage;
+  const badge = badgeOf(data.districts, city.id);
+  const KIND_ICON = { textile: "r-gi_textile", craft: "r-gi_craft", food: "r-gi_food", manufactured: "r-gi_manufactured" };
+  const giList = [...(city.gi_list || [])].sort((a, b) => ["textile", "craft", "food", "manufactured"].indexOf(a.kind) - ["textile", "craft", "food", "manufactured"].indexOf(b.kind));
+  const pretty = (s) => s.replace(/\bAnd\b/g, "&").replace(/\s+Craft$/i, "");
+  const firstWord = giList[0]?.name.split(" ")[0] || "";
+  const giNames = giList.slice(0, 3).map((g, i) => (i && g.name.startsWith(firstWord + " ") ? pretty(g.name.slice(firstWord.length + 1)) : pretty(g.name)));
+  const fam = new Map((data.nation.mfg_families || []).map((f) => [f.id, f]));
+  const lead = (city.manufacturing?.families || []).filter((f) => f[2] != null).sort((a, b) => b[2] - a[2])[0];
+  const others = new Set(data.cities.filter((c) => c.id !== city.id).map((c) => c.name.toLowerCase()));
+  const ownClusters = (city.cluster_list || []).filter((c) => !c.name.toLowerCase().split(/\s+/).some((wd) => others.has(wd)));
+  const panel = {
+    name: city.name,
+    full: city.full,
+    badge: badge && badge.district ? { label: badge.label, color: badge.color, icon: badge.icon } : null,
+    stats: [[lakh(city.udyam.total), "MSMEs"], [times(momentumOf(city)), "new MSMEs vs FY23"], [city.udyam.per_1000.toFixed(1), "per 1,000 people"]],
+    gi: city.gi?.count ? {
+      count: city.gi.count,
+      items: giList.map((g) => ({ icon: KIND_ICON[g.kind] || "r-gi_craft" })),
+      names: `${giNames.join(" · ")}${city.gi.count > 3 ? ` · +${city.gi.count - 3} more` : ""}`,
+    } : null,
+    makes: lead && lead[2] >= 1.5 ? {
+      icon: "i-manufacturing",
+      name: fam.get(lead[0])?.name || lead[0][0].toUpperCase() + lead[0].slice(1),
+      line: `${lead[2].toFixed(1)}× India's share of manufacturing workers (Census 2011)`,
+    } : null,
+    clusters: ownClusters.slice(0, clusters).map((c) => ({ icon: "r-cluster", name: c.name, line: `${int(c.artisans)} artisans · ${c.sector.toLowerCase()} · SFURTI, Ministry of MSME` })),
+    source: "Udyam (Ministry of MSME) · GI Registry · SFURTI · Census 2011",
+  };
+  return panel;
 }
 
 /**
@@ -310,34 +347,7 @@ export function buildStoryboard(stage, cfg = CONFIG) {
   const city = stage.cityById.get("UP-varanasi") || big;
   const cv = stage.cityView(city.id);
   const bb = cv.model.bbox;
-  const badge = badgeOf(data.districts, city.id);
-  const KIND_ICON = { textile: "r-gi_textile", craft: "r-gi_craft", food: "r-gi_food", manufactured: "r-gi_manufactured" };
-  const giList = [...(city.gi_list || [])].sort((a, b) => ["textile", "craft", "food", "manufactured"].indexOf(a.kind) - ["textile", "craft", "food", "manufactured"].indexOf(b.kind));
-  const pretty = (s) => s.replace(/\bAnd\b/g, "&").replace(/\s+Craft$/i, "");
-  const firstWord = giList[0]?.name.split(" ")[0] || "";
-  const giNames = giList.slice(0, 3).map((g, i) => (i && g.name.startsWith(firstWord + " ") ? pretty(g.name.slice(firstWord.length + 1)) : pretty(g.name)));
-  const fam = new Map((data.nation.mfg_families || []).map((f) => [f.id, f]));
-  const lead = (city.manufacturing?.families || []).filter((f) => f[2] != null).sort((a, b) => b[2] - a[2])[0];
-  const others = new Set(data.cities.filter((c) => c.id !== city.id).map((c) => c.name.toLowerCase()));
-  const ownClusters = (city.cluster_list || []).filter((c) => !c.name.toLowerCase().split(/\s+/).some((wd) => others.has(wd)));
-  const panel = {
-    name: city.name,
-    full: city.full,
-    badge: badge && badge.district ? { label: badge.label, color: badge.color, icon: badge.icon } : null,
-    stats: [[lakh(city.udyam.total), "MSMEs"], [times(momentumOf(city)), "new MSMEs vs FY23"], [city.udyam.per_1000.toFixed(1), "per 1,000 people"]],
-    gi: city.gi?.count ? {
-      count: city.gi.count,
-      items: giList.map((g) => ({ icon: KIND_ICON[g.kind] || "r-gi_craft" })),
-      names: `${giNames.join(" · ")}${city.gi.count > 3 ? ` · +${city.gi.count - 3} more` : ""}`,
-    } : null,
-    makes: lead && lead[2] >= 1.5 ? {
-      icon: "i-manufacturing",
-      name: fam.get(lead[0])?.name || lead[0][0].toUpperCase() + lead[0].slice(1),
-      line: `${lead[2].toFixed(1)}× India's share of manufacturing workers (Census 2011)`,
-    } : null,
-    clusters: ownClusters.slice(0, VERT ? 0 : 1).map((c) => ({ icon: "r-cluster", name: c.name, line: `${int(c.artisans)} artisans · ${c.sector.toLowerCase()} · SFURTI, Ministry of MSME` })),
-    source: "Udyam (Ministry of MSME) · GI Registry · SFURTI · Census 2011",
-  };
+  const panel = cityPanelFor(stage, city);
   const CITY_T = T_BOARD - T_CITY, FLY = 1.7, CITY_IN = 0.6;
   // frame: the city in the open map beside the panel (landscape: left of it; vertical: above it)
   const mapW = VERT ? F.css.w : (W - 820 - 56) / stage.dpr;

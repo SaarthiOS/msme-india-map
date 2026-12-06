@@ -149,6 +149,53 @@ function plan(sb) {
   return { chords, timp, risers, bells, horn, levels, end, lastEnd, fadeFrom: end - 0.65 };
 }
 
+// A Reel (reels.js): the same instruments over a short arc. The chords move on every cut (and once more inside a long
+// shot), a soft hit marks each cut, chimes climb the pentatonic on each reveal (the shots' cues), the horn hints the
+// motif as the first place comes up, and the whole motif is the pickup into the end card, as in the trailer.
+const PENTA = [81, 83, 86, 88, 90, 93];
+function planReel(sb) {
+  const end = sb.duration, shots = sb.shots;
+  if (shots.length < 3) throw new Error("score: a reel needs at least 3 shots");
+  const first = shots[1], e0 = shots[shots.length - 1].t0;
+  const CYCLE = [[B1, BM7], [G2, G_ADD9], [D2, D], [E2, EM7], [G2, GMAJ9], [B1, BM7]];
+  const chords = [{ t: 0, bass: D2, pad: D_ADD9 }];
+  const add = (t, bass, pad, up) => { if (t - chords[chords.length - 1].t >= 0.9) chords.push({ t, bass, pad, up }); };
+  let k = 0;
+  for (const s of shots.slice(1, -1)) {
+    const [b, p] = CYCLE[k++ % CYCLE.length];
+    add(s.t0 + 0.05, b, p, k > 2);
+    if (s.t1 - s.t0 > 3.6) {
+      const [b2, p2] = CYCLE[k++ % CYCLE.length];
+      add(s.t0 + (s.t1 - s.t0) * 0.55, b2, p2, k > 2);
+    }
+  }
+  add(e0 - 1.6, A1, ASUS, true);
+  add(e0 - 0.8, A1, A, true);
+  chords.push({ t: e0, bass: D2, pad: D, up: true, last: true });
+  const timp = [[0.04, D2, 0.3]];
+  shots.slice(1, -1).forEach((s, i) => timp.push([s.t0 + 0.02, i % 2 ? A2 : D2, 0.36]));
+  timp.push([e0, D2, 0.75]);
+  const risers = [[first.t0, 0.6, 0.6], [e0, 0.9, 0.55]];
+  const bells = [];
+  motifAt(0.3, 0.35, 3).forEach((x, i) => bells.push([x, MOTIF[i], i ? 0.5 : 0.55, i === 2 ? 1.6 : 1.3]));
+  let j = 0;
+  for (const s of shots.slice(1, -1)) for (const c of s.cues || []) bells.push([s.t0 + c, PENTA[j++ % PENTA.length], 0.42, 1.1]);
+  const horn = [];
+  motifAt(first.t0 + 0.1, 0.25, 3).forEach((x, i) => horn.push([x, MOTIF[i], i === 2 ? 1.0 : (CELL[i + 1] - CELL[i]) * 0.25 + 0.06, 0.45]));
+  const lastEnd = end - 0.9, eu = 0.26, eon = motifAt(e0 - CELL[4] * eu, eu);
+  MOTIF.forEach((m, i) => {
+    const len = i === 4 ? lastEnd - e0 : eon[i + 1] - eon[i] + 0.06;
+    horn.push([eon[i], m, len, i === 4 ? 0.72 : 0.66]);
+    bells.push([eon[i], m, i === 4 ? 0.62 : 0.5, i === 4 ? 1.8 : 1.1]);
+  });
+  const levels = {
+    strings: [[0, 0.35], [first.t0, 0.55], [e0 - 2, 0.8], [e0, 1.0], [end, 1.0]],
+    brass: [[0, 0], [first.t0, 0.25], [e0 - 1.6, 0.55], [e0, 1.0], [end, 1.0]],
+    drone: [[0, 0.4], [first.t0, 0.7], [e0, 1], [end, 1]],
+  };
+  return { chords, timp, risers, bells, horn, levels, end, lastEnd, fadeFrom: end - 0.6 };
+}
+
 // --- instruments ---------------------------------------------------------------------------------------------------
 
 /** Raised-cosine ramp from a to b (click-free envelope segment). */
@@ -448,7 +495,7 @@ class Synth {
 /** opts (for checking the mix): {mute: [bus names: strings, brass, low, drone, perc, chimes, lead], master: false skips
  *  the loudness/limiter stage} */
 export async function buildScore(sb, opts = {}) {
-  const P = plan(sb);
+  const P = sb.kind === "reel" ? planReel(sb) : plan(sb);
   const len = Math.round(SR * P.end);
   const ctx = new OfflineAudioContext(2, len, SR);
   const rnd = prng(20261125);
